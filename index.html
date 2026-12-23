@@ -320,7 +320,7 @@ button{cursor:pointer}
 .mg input[type=range]{grid-column:1/-1;width:100%;height:40px;margin:0;accent-color:#7a5610;cursor:pointer}
 .mg .pz{display:flex;flex-wrap:wrap;gap:10px}.mg .pz .bt{min-height:46px;padding:0 14px;font-size:16px}
 .mg .rt{background:var(--k);color:#fff;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;gap:20px}
-.mg .pc{font-size:clamp(92px,15.2vw,220px);line-height:.82;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}.mg .pc.m{font-size:clamp(84px,13vw,186px)}.mg .pc.l{font-size:clamp(66px,10.6vw,152px)}
+.mg .pc{font-size:clamp(92px,15.2vw,220px);line-height:.82;padding-bottom:.1em;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}.mg .pc.m{font-size:clamp(84px,13vw,186px)}.mg .pc.l{font-size:clamp(66px,10.6vw,152px)}
 .mg .br{display:flex;height:18px;background:#4a453b}.mg .br i{height:100%;transition:width .25s}
 .mg .br i:nth-child(1),.lg i:nth-child(1){background:#8a8375}.mg .br i:nth-child(2){background:#d2483d}.mg .br i:nth-child(3){background:var(--g)}
 .lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#c9c4b8;margin-top:-8px}.lg span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:#8a8375}.lg span:nth-child(2)::before{background:#d2483d}.lg span:nth-child(3)::before{background:var(--g)}
@@ -362,7 +362,7 @@ button{cursor:pointer}
       <div class="ctl"><div class="cg">
         <h3>Calculadora de honorários com CBS</h3>
         <div class="bl"><label class="nm" for="vc">Valor do contrato</label><label class="cx v" for="vc">R$<input id="vc" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" value="9.800"></label></div>
-        <div class="bl"><p class="nm" id="tl">CBS e IBS em 2027: <span data-al="t">7,35%</span></p>
+        <div class="bl"><p class="nm" id="tl">CBS e IBS em 2027: <span id="ta">7,35%</span></p>
           <div class="sw2" role="group" aria-labelledby="tl"><button type="button" data-tx="1" aria-pressed="true">Já no preço</button><button type="button" data-tx="2" aria-pressed="false">Cobrar à parte</button><button type="button" data-tx="0" aria-pressed="false">No Simples</button></div>
           <small id="te" aria-live="polite">O contrato não fala do imposto. Ele sai do seu valor.</small></div>
         <div class="li im"><label for="n4"><span class="nm" id="ol">Outros impostos</span><br><small id="os">ISS, IR, CSLL e INSS</small></label><label class="cx" for="n4"><input id="n4" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="0">%</label><input type="range" id="h4" min="0" max="40" step="0.5" value="0" autocomplete="off" aria-label="Outros impostos, em porcentagem"></div>
@@ -371,7 +371,7 @@ button{cursor:pointer}
         <div class="li"><span class="nm">Operações</span><label class="cx">R$<input id="r2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="60" aria-label="Custo da hora de operações, em reais"></label><label class="cx"><input id="n2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="6" aria-label="Horas de operações">h</label><input type="range" id="h2" min="0" max="60" value="6" autocomplete="off" aria-label="Horas de operações"></div>
         <div class="li"><span class="nm">Advogada</span><label class="cx">R$<input id="r3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="150" aria-label="Custo da hora da advogada, em reais"></label><label class="cx"><input id="n3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="8" aria-label="Horas da advogada">h</label><input type="range" id="h3" min="0" max="60" value="8" autocomplete="off" aria-label="Horas da advogada"></div>
         <div class="pz"><button class="bt o" type="button" data-h="10,6,8">Caso tranquilo</button><button class="bt o" type="button" data-h="20,20,40">Caso que não acaba</button><button class="bt o" type="button" id="kz">Recomeçar</button></div>
-        <p class="nt">Os números iniciais são um exemplo. A simulação usa as alíquotas da advocacia no regime regular (CBS <span data-al="c">7,28%</span> e IBS <span data-al="i">0,07%</span>), não desconta créditos e não tira o ISS da base. Antes de decidir, confirme com o seu contador. Nada do que você digita é enviado ou guardado.</p>
+        <p class="nt">Os números iniciais são um exemplo. A simulação usa as alíquotas da advocacia no regime regular (CBS <span data-al="c">7,28%</span> e IBS <span data-al="i">0,07%</span>), aplica os outros impostos sobre o valor do contrato, não desconta créditos e não tira o ISS da base. Antes de decidir, confirme com o seu contador. Nada do que você digita é enviado ou guardado.</p>
       </div><div class="mini off" id="mini" aria-hidden="true"><div><span>O que sobra<b id="kn"></b></span><strong id="kq"></strong></div></div></div>
       <div class="rt"><p>Margem do contrato</p><p class="big pc" id="mp">74,7%</p>
         <div class="br" id="mb" role="img" aria-label="Divisão do contrato"><i></i><i></i><i></i></div><p class="lg" aria-hidden="true"><span>Horas</span><span>Impostos</span><span>O que sobra</span></p>
@@ -671,13 +671,13 @@ function conta(){
   put('ms',sob);put('kn',sob);put('kq',g);put('mh',t&&V?brl(Math.round(V/t)):'Sem horas');
   put('mv',!V?'Digite o valor do contrato para fazer a conta.':!t?'Ninguém trabalhou ainda. Bom demais para ser verdade.':p>=60?'Vale. Pode comemorar com moderação.':p>=30?'Ainda compensa. Mas fique de olho no relógio.':p>=0?'No limite. Hora de rever o próximo contrato.':'Você está pagando para trabalhar.');
   put('te',tx===1?'O contrato não fala do imposto. Ele sai do seu valor.':tx===2?'O contrato permite somar os tributos. O cliente paga a mais.':'CBS e IBS vão dentro do DAS. Coloque abaixo a alíquota efetiva do seu.');
-  put('ol',tx?'Outros impostos':'Alíquota do seu DAS');put('os',tx?'ISS, IR, CSLL e INSS':'A efetiva, não a da tabela');
+  put('ta',tx?br(CBS+IBS)+'%':'no DAS');put('ol',tx?'Outros impostos':'Alíquota do seu DAS');put('os',tx?'ISS, IR, CSLL e INSS':'A efetiva, não a da tabela');
   const f=V*(1+(CBS+IBS)/100);
   put('mn',!V?'':tx===1?`Se o contrato permitisse somar os tributos, o cliente pagaria ${brl(Math.round(V*CBS/100)+Math.round(V*IBS/100)+V)} e a CBS não sairia do seu valor.`:tx===2?'Só vale quando o contrato permite somar os tributos aos honorários. Sem essa cláusula, use “Já no preço”.':'Optou por pagar CBS e IBS fora do DAS? Então use uma das outras duas opções e coloque o DAS em “Outros impostos”.');
 }
 const modo=v=>{tx=v;$$('[data-tx]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tx===v))};
 const horas=a=>a.forEach((v,i)=>$('#n'+(i+1)).value=$('#h'+(i+1)).value=v);
-$$('[data-al]').forEach(e=>e.textContent=br({t:CBS+IBS,c:CBS,i:IBS}[e.dataset.al])+'%');
+$$('[data-al]').forEach(e=>e.textContent=br({c:CBS,i:IBS}[e.dataset.al])+'%');
 DIN.forEach(i=>{const e=$('#'+i);e.oninput=conta;e.onblur=()=>{const v=din(e.value);e.value=v%1?v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('pt-BR');conta()}});
 PAR.forEach(([n,h,le])=>{const e=$('#'+n),b=$('#'+h);b.oninput=()=>{e.value=br(+b.value);conta()};e.oninput=()=>{b.value=le(e.value);conta()};e.onblur=()=>{e.value=le(e.value).toLocaleString('pt-BR',{maximumFractionDigits:2,useGrouping:false});conta()}});
 $$('.mg .cx input').forEach(e=>{let novo=false;const sel=()=>e.setSelectionRange(0,e.value.length); // tocar no campo seleciona o número todo: é só digitar por cima
