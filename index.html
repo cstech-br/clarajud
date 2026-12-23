@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClaraJud: gestão jurídica</title>
 <meta name="description" content="Você advoga. A Clara faz a papelada. Contratos, procurações, honorários, cobrança e publicações no automático.">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website">
@@ -21,7 +22,7 @@
 @font-face{font-family:Lora;src:url(lora.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;--w:#fff;--k:#0a0a0a;--g:#d3a13a;--gd:#7a5610;--gl:#f6e9c9;--t:#4d4a44;--l:#e4dfd3;--ok:#1d7a45;--al:#b3261e;--pad:clamp(20px,4.5vw,72px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-padding-top:72px}html.pronto{scroll-behavior:smooth}@media(max-width:480px){html{scroll-padding-top:64px}}
 body{margin:0;background:var(--w);color:var(--k);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,.big{font-weight:850;font-stretch:66%;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
@@ -53,7 +54,7 @@ button{cursor:pointer}
 .bx::before,.bx::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--gd)}
 .bx::before{left:-4px;top:-4px}.bx::after{right:-4px;bottom:-4px}
 .bx em{position:absolute;left:50%;top:100%;transform:translate(-50%,5px);background:var(--gd);color:#fff;font:600 12px/1.5 Archivo;padding:0 6px;border-radius:2px;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html.pronto{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -64,13 +65,13 @@ button{cursor:pointer}
 .nav .in{max-width:none;display:flex;align-items:center;gap:28px;height:72px}
 .nav nav{display:flex;gap:26px;margin-left:auto}.nav nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 0}.nav nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--g)}
 .nav .ac{display:flex;gap:10px}.nav .bt{min-height:44px;padding:0 18px;font-size:16px}
-@media(max-width:1180px){.nav nav{gap:18px}.nav .ah{display:none}}
-@media(max-width:940px){.nav nav{display:none}.nav .ac{margin-left:auto}}
+@media(max-width:1340px){.nav nav{gap:20px}.nav .ah{display:none}}
+@media(max-width:1080px){.nav nav{display:none}.nav .ac{margin-left:auto}}
 @media(max-width:480px){.nav .in{height:64px;gap:8px}.nav .ac{gap:4px}.nav .bt{padding:0 13px;font-size:15px}.logo b{font-size:33px}.logo i{font-size:12px;letter-spacing:.2em}}
 </style>
 <header class="nav"><div class="in">
   <a class="logo" href="#inicio" aria-label="ClaraJud, início"><b>Clara</b><i>JUD</i></a>
-  <nav aria-label="Seções"><a href="#assine">Como funciona</a><a href="#automacoes">Automações</a><a href="#sistema">O sistema</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav aria-label="Seções"><a href="#assine">Como funciona</a><a href="#automacoes">Automações</a><a href="#sistema">O sistema</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
   <div class="ac"><a class="bt o ah" href="#agenda">Agendar reunião</a><a class="bt" href="#cadastro">Cadastrar escritório</a></div>
 </div></header>
 
@@ -81,6 +82,7 @@ button{cursor:pointer}
 .hero h1{font-size:clamp(66px,7.7vw,150px)}
 .hero h1 span{display:block;white-space:nowrap}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.lk{flex-basis:100%;display:flex;align-items:center;min-height:44px;font-weight:650;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:5px}
 .gold{background:var(--g)}
 .hero .fd{display:flex;align-items:center;padding:44px clamp(20px,3vw,48px)}
 .hud{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--t);min-height:44px}
@@ -106,7 +108,7 @@ button{cursor:pointer}
   <div class="tx">
     <h1 aria-label="Você advoga. A Clara faz a papelada."><span data-b="t">Você advoga.</span><span data-b="t">A Clara faz</span><span data-b="t">a papelada.</span></h1>
     <p class="lead" data-b>Contratos, procurações, honorários, cobrança e publicações andam no automático. Você confere, aprova e volta para o que importa.</p>
-    <div class="cta"><a class="bt g" href="#cadastro" data-b>Cadastrar escritório</a><a class="bt o" href="#assine" data-b>Ver funcionando</a></div>
+    <div class="cta"><a class="bt g" href="#cadastro" data-b>Cadastrar escritório</a><a class="bt o" href="#assine" data-b>Ver funcionando</a><a class="lk" href="#calculadora">Calcular a CBS dos meus honorários</a></div>
     <div class="hud"><span id="hudt" aria-live="off">A Clara está montando esta página.</span><button id="hudb" type="button">Pular</button></div>
   </div>
   <div class="fd gold">
@@ -299,20 +301,41 @@ button{cursor:pointer}
 
 <style>
 .mg{padding:clamp(72px,10vw,140px) 0}
+@supports(overflow:clip){.mg{overflow:clip}}
+#honorarios{scroll-margin-top:28px}
 .mg .hd{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 60px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}.mg .lead{color:#2a2110}
-.mg .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#fff}
-.mg .ctl{padding:clamp(22px,3vw,44px);display:grid;gap:22px;align-content:center}
-.mg label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-weight:600;font-size:17px}.mg label small{font-weight:400;color:#6b665c;font-size:14px}.mg output{font-weight:850;font-stretch:66%;font-size:28px;line-height:1}
-.mg input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:#7a5610;cursor:pointer}
-.mg .pz{display:flex;flex-wrap:wrap;gap:10px}.mg .pz .bt{min-height:46px;padding:0 16px;font-size:16px}
-.mg .tx2 p{margin-bottom:8px}.mg .tx2 .sw2{display:grid;grid-template-columns:1.1fr 1.3fr .7fr}.mg .tx2 .sw2 button{padding:0 6px;font-size:15px}
-.mg .rt{background:var(--k);color:#fff;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.mg .pc{font-size:clamp(92px,13vw,190px);line-height:.82;color:var(--g);font-variant-numeric:tabular-nums}
-.mg .br{height:16px;background:#4a453b;overflow:hidden}.mg .br i{display:block;height:100%;background:var(--g);transition:width .25s}
-.mg dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.mg dt{color:#c9c4b8;font-size:15px}.mg dd{font-weight:650;font-size:clamp(17px,1.7vw,22px);white-space:nowrap}
-.mg .vd{font-size:20px;font-weight:550;line-height:1.35;min-height:2.7em}
-@media(max-width:860px){.mg .hd,.mg .gr{grid-template-columns:1fr}}
-@media(max-width:430px){.mg dl{grid-template-columns:1fr;gap:6px}.mg dl div{display:flex;justify-content:space-between}}
+.mg .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff}
+.mg .cg{padding:clamp(22px,3vw,44px);display:grid;gap:22px}
+.mg h3{font-size:21px;line-height:1.25;font-weight:750}
+.mg .cg small{font-size:14px;color:#6b665c;line-height:1.4}
+.mg .nm{font-weight:650;font-size:17px;line-height:1.3}
+.mg .cx{display:flex;align-items:center;gap:5px;height:46px;padding:0 10px;border:1.5px solid #8d8676;border-radius:5px;background:#fff;color:#6b665c;font-size:16px;white-space:nowrap;cursor:text}
+.mg .cx:hover{border-color:var(--k)}.mg .cx:focus-within{outline:3px solid var(--g);outline-offset:2px;border-color:var(--k)}
+.mg .cx input{flex:1;width:100%;height:100%;border:0;padding:0;background:none;outline:0;color:var(--k);font-size:17px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.mg .cx.v{height:68px;padding:0 16px;font-size:24px;font-weight:650;border-width:2px;border-color:var(--k)}.mg .cx.v input{font-size:40px;font-weight:850;font-stretch:66%;text-align:left;padding-left:4px}
+.mg .bl{display:grid;gap:8px}
+.mg .sw2{display:grid;grid-template-columns:1fr 1.22fr .98fr}.mg .sw2 button{padding:0 4px;font-size:15px;min-height:50px;line-height:1.15}.mg .sw2 button+button{border-left:1.5px solid var(--k)}
+.mg .li{display:grid;grid-template-columns:minmax(0,1fr) 96px 84px;gap:0 8px;align-items:center}.mg .li.im{grid-template-columns:minmax(0,1fr) 96px}
+.mg .li.tt{font-size:14px;color:#6b665c;margin-bottom:-14px}
+.mg input[type=range]{grid-column:1/-1;width:100%;height:40px;margin:0;accent-color:#7a5610;cursor:pointer}
+.mg .pz{display:flex;flex-wrap:wrap;gap:10px}.mg .pz .bt{min-height:46px;padding:0 14px;font-size:16px}
+.mg .rt{background:var(--k);color:#fff;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;gap:20px}
+.mg .pc{font-size:clamp(92px,15.2vw,220px);line-height:.82;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}.mg .pc.m{font-size:clamp(84px,13vw,186px)}.mg .pc.l{font-size:clamp(66px,10.6vw,152px)}
+.mg .br{display:flex;height:18px;background:#4a453b}.mg .br i{height:100%;transition:width .25s}
+.mg .br i:nth-child(1),.lg i:nth-child(1){background:#8a8375}.mg .br i:nth-child(2){background:#d2483d}.mg .br i:nth-child(3){background:var(--g)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#c9c4b8;margin-top:-8px}.lg span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:#8a8375}.lg span:nth-child(2)::before{background:#d2483d}.lg span:nth-child(3)::before{background:var(--g)}
+.mg .vd{font-size:20px;font-weight:600;line-height:1.35}
+.mg dl{margin-top:auto}.mg dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid #4a453b;padding:11px 0}
+.mg dt{line-height:1.35}.mg dt small{display:block;font-size:14px;color:#c9c4b8}.mg dd{flex:none;font-weight:650;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mg dl .to{border-top:3px solid var(--g);padding:14px 0}.mg .to dt{font-weight:700;font-size:20px}.mg .to dd{font-size:clamp(24px,2.3vw,32px);font-weight:750;color:var(--g)}
+.mini{display:none}
+@media(max-width:860px){.mg .hd,.mg .gr{grid-template-columns:1fr}
+@supports(overflow:clip){.mini{display:block;position:sticky;bottom:0;height:0;z-index:3}
+.mini div{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--k);color:#fff;padding:9px 22px;transition:opacity .2s,visibility .2s}.mini.off div{opacity:0;visibility:hidden}
+.mini span{font-size:14px;color:#c9c4b8;line-height:1.25}.mini span b{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}.mini strong{font-size:46px;line-height:1;font-weight:850;font-stretch:66%;color:var(--g);white-space:nowrap}}}
+@media(max-width:480px){.mg .pz .bt{padding:0 10px;font-size:15px}}
+@media(max-width:345px){.mg .li:not(.im){grid-template-columns:1fr 1fr!important}.mg .li:not(.im)>.nm{grid-column:1/-1;margin-bottom:6px}.mg .tt span:first-child{display:none}}
+@media(max-width:360px){.mg .li{grid-template-columns:minmax(0,1fr) 84px 70px;gap:0 6px}.mg .li .cx{padding:0 7px}.mg .nm{font-size:16px}.mg .sw2 button{font-size:14px}}
 .pl{padding:clamp(72px,10vw,140px) 0}
 .pl .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,5vw,60px)}
 .sw2{display:flex;border:2px solid var(--k);border-radius:6px;overflow:hidden}.sw2 button{border:0;background:none;min-height:48px;padding:0 20px;font-weight:650}.sw2 button[aria-pressed=true]{background:var(--k);color:#fff}
@@ -332,21 +355,34 @@ button{cursor:pointer}
 .ad dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--k);padding:14px 0}.ad dt{font-weight:650}.ad dt small{display:block;font-weight:400;color:var(--t);font-size:15px}.ad dd{font-weight:850;font-stretch:66%;font-size:26px;white-space:nowrap;flex:none}
 @media(max-width:900px){.pg{grid-template-columns:1fr}.pg h3{margin-bottom:20px}.pg>div+div{border-left:2px solid var(--k);border-top:0}.pl .gr{grid-template-columns:1fr}.pl .c+.c{border-left:0;border-top:2px solid var(--k)}.ad{grid-template-columns:1fr}.pl .pr{font-size:96px}}
 </style>
-<section class="mg gold" id="honorarios" data-sw>
-  <div class="in">
-    <div class="hd"><h2 data-b="t">Esse contrato vale a pena?</h2><p class="lead" data-b>Cada pessoa liga o cronômetro dentro da tarefa e a Clara faz a conta, com CBS e tudo. Mexa nas horas e nos impostos e veja o mesmo contrato de R$ 9.800 mudar de cara.</p></div>
-    <div class="gr" data-b>
-      <div class="ctl">
-        <label for="h1">Estagiário<output id="o1" for="h1">10h</output><small>R$ 25 por hora</small><input type="range" id="h1" min="0" max="60" value="10"></label>
-        <label for="h2">Operações<output id="o2" for="h2">6h</output><small>R$ 60 por hora</small><input type="range" id="h2" min="0" max="60" value="6"></label>
-        <label for="h3">Advogada<output id="o3" for="h3">8h</output><small>R$ 150 por hora</small><input type="range" id="h3" min="0" max="60" value="8"></label>
-        <div class="tx2"><p id="tl"><b>CBS e IBS nos honorários</b> 7,35% em 2027</p><div class="sw2" role="group" aria-labelledby="tl"><button type="button" data-tx="1" aria-pressed="true">Já no preço</button><button type="button" data-tx="2" aria-pressed="false">Cobrar à parte</button><button type="button" data-tx="0" aria-pressed="false">Sem</button></div></div>
-        <label for="h4">Outros impostos<output id="o4" for="h4">0%</output><small>ISS, IR, CSLL ou Simples</small><input type="range" id="h4" min="0" max="25" step="0.5" value="0"></label>
-        <div class="pz"><button class="bt o" type="button" data-h="10,6,8">Caso tranquilo</button><button class="bt o" type="button" data-h="20,20,40">Caso que não acaba</button></div>
-        <p class="nt">Simulação com custos fictícios. Em 2027, a advocacia no regime regular paga CBS de 7,28% e IBS de 0,07%, sem contar créditos. No Simples, a conta muda. Confirme com o seu contador. Cálculo automático nos planos Gestão e Escala.</p>
-      </div>
-      <div class="rt"><p>Margem do contrato</p><p class="big pc" id="mp">81,5%</p><div class="br"><i id="mb" style="width:81.5%"></i></div><p class="vd" id="mv"></p><p class="nt" id="mn"></p>
-        <dl><div><dt>Custo das horas</dt><dd id="mc"></dd></div><div><dt>Impostos do seu bolso</dt><dd id="mi"></dd></div><div><dt>O que sobra</dt><dd id="ms"></dd></div><div><dt>Hora efetiva</dt><dd id="mh"></dd></div></dl></div>
+<section class="mg gold" id="calculadora" data-sw>
+  <div class="in" id="honorarios">
+    <div class="hd"><h2 data-b="t">Esse contrato vale a pena?</h2><p class="lead" data-b>Coloque o valor, os impostos e as horas do seu contrato. A conta já vem com a CBS e o IBS de 2027. Nos planos Gestão e Escala, a Clara faz isso sozinha, com o cronômetro de cada tarefa.</p></div>
+    <div class="gr">
+      <div class="ctl"><div class="cg">
+        <h3>Calculadora de honorários com CBS</h3>
+        <div class="bl"><label class="nm" for="vc">Valor do contrato</label><label class="cx v" for="vc">R$<input id="vc" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" value="9.800"></label></div>
+        <div class="bl"><p class="nm" id="tl">CBS e IBS em 2027: <span data-al="t">7,35%</span></p>
+          <div class="sw2" role="group" aria-labelledby="tl"><button type="button" data-tx="1" aria-pressed="true">Já no preço</button><button type="button" data-tx="2" aria-pressed="false">Cobrar à parte</button><button type="button" data-tx="0" aria-pressed="false">No Simples</button></div>
+          <small id="te" aria-live="polite">O contrato não fala do imposto. Ele sai do seu valor.</small></div>
+        <div class="li im"><label for="n4"><span class="nm" id="ol">Outros impostos</span><br><small id="os">ISS, IR, CSLL e INSS</small></label><label class="cx" for="n4"><input id="n4" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="0">%</label><input type="range" id="h4" min="0" max="40" step="0.5" value="0" autocomplete="off" aria-label="Outros impostos, em porcentagem"></div>
+        <div class="li tt" aria-hidden="true"><span>Quem trabalha</span><span>Custo da hora</span><span>Horas</span></div>
+        <div class="li"><span class="nm">Estagiário</span><label class="cx">R$<input id="r1" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="25" aria-label="Custo da hora do estagiário, em reais"></label><label class="cx"><input id="n1" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="10" aria-label="Horas do estagiário">h</label><input type="range" id="h1" min="0" max="60" value="10" autocomplete="off" aria-label="Horas do estagiário"></div>
+        <div class="li"><span class="nm">Operações</span><label class="cx">R$<input id="r2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="60" aria-label="Custo da hora de operações, em reais"></label><label class="cx"><input id="n2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="6" aria-label="Horas de operações">h</label><input type="range" id="h2" min="0" max="60" value="6" autocomplete="off" aria-label="Horas de operações"></div>
+        <div class="li"><span class="nm">Advogada</span><label class="cx">R$<input id="r3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="150" aria-label="Custo da hora da advogada, em reais"></label><label class="cx"><input id="n3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="8" aria-label="Horas da advogada">h</label><input type="range" id="h3" min="0" max="60" value="8" autocomplete="off" aria-label="Horas da advogada"></div>
+        <div class="pz"><button class="bt o" type="button" data-h="10,6,8">Caso tranquilo</button><button class="bt o" type="button" data-h="20,20,40">Caso que não acaba</button><button class="bt o" type="button" id="kz">Recomeçar</button></div>
+        <p class="nt">Os números iniciais são um exemplo. A simulação usa as alíquotas da advocacia no regime regular (CBS <span data-al="c">7,28%</span> e IBS <span data-al="i">0,07%</span>), não desconta créditos e não tira o ISS da base. Antes de decidir, confirme com o seu contador. Nada do que você digita é enviado ou guardado.</p>
+      </div><div class="mini off" id="mini" aria-hidden="true"><div><span>O que sobra<b id="kn"></b></span><strong id="kq"></strong></div></div></div>
+      <div class="rt"><p>Margem do contrato</p><p class="big pc" id="mp">74,7%</p>
+        <div class="br" id="mb" role="img" aria-label="Divisão do contrato"><i></i><i></i><i></i></div><p class="lg" aria-hidden="true"><span>Horas</span><span>Impostos</span><span>O que sobra</span></p>
+        <p class="vd" id="mv" aria-live="polite"></p>
+        <dl><div><dt>O cliente paga</dt><dd id="kp"></dd></div>
+          <div><dt>CBS e IBS<small id="kd"></small></dt><dd id="kc"></dd></div>
+          <div><dt id="kt">Outros impostos</dt><dd id="ko"></dd></div>
+          <div><dt id="kl">Custo das horas</dt><dd id="kh"></dd></div>
+          <div class="to"><dt>O que sobra</dt><dd id="ms"></dd></div>
+          <div><dt>Hora efetiva<small>Valor do contrato dividido pelas horas</small></dt><dd id="mh"></dd></div></dl>
+        <p class="nt" id="mn"></p></div>
     </div>
   </div>
 </section>
@@ -376,6 +412,7 @@ button{cursor:pointer}
 .fq details{border-top:2px solid var(--k)}.fq details:last-child{border-bottom:2px solid var(--k)}
 .fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:20px;font-weight:650;line-height:1.3}
 .fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";font-size:30px;line-height:.8;color:var(--gd)}.fq details[open] summary::after{content:"–"}
+.fq details a{font-weight:650;text-decoration-color:var(--gd);text-underline-offset:3px}
 .fq details p{padding:0 40px 24px 0;color:var(--t);max-width:38em}
 @media(max-width:820px){.fq .in{grid-template-columns:1fr}}
 .fim2{padding:clamp(72px,10vw,150px) 0 clamp(64px,8vw,110px)}
@@ -392,7 +429,7 @@ footer .logo{margin-right:auto}footer a:not(.logo){text-decoration:none;padding:
     <details><summary>Dá para usar os meus modelos?</summary><p>Sim. Contratos, procurações e mensagens seguem os modelos do seu escritório, com os seus termos.</p></details>
     <details><summary>Como ela encontra as minhas publicações?</summary><p>Pelo número da OAB. O plano Escala já inclui 2 OABs, e no Gestão dá para adicionar uma. O vencimento aparece como sugestão, e a confirmação do prazo é sempre da advogada ou do advogado.</p></details>
     <details><summary>O estagiário vê quanto eu cobro?</summary><p>Não. Ele vê o cronômetro e as próprias horas. Custo por hora, valor do contrato e margem ficam só para quem tem acesso ao Financeiro.</p></details>
-    <details><summary>A Clara calcula a CBS dos honorários?</summary><p>Sim, nos planos Gestão e Escala. Você informa o regime e as alíquotas do escritório, e ela mostra o imposto em cada honorário e o que sobra de verdade. A apuração oficial continua com o seu contador.</p></details>
+    <details><summary>A Clara calcula a CBS dos honorários?</summary><p>Sim, nos planos Gestão e Escala. Você informa o regime e as alíquotas do escritório, e ela mostra o imposto em cada honorário e o que sobra de verdade. A apuração oficial continua com o seu contador. Para ver quanto dá no seu contrato, <a href="#calculadora">use a calculadora</a>.</p></details>
     <details><summary>Quais são as formas de pagamento?</summary><p>Pix recorrente, cartão e boleto. No Pix recorrente do plano mensal, você tem 5% de desconto.</p></details>
     <details><summary>Tem fidelidade?</summary><p>No plano mensal, não.</p></details>
     <details><summary>Já tenho tudo em planilha. E agora?</summary><p>Traga a planilha para a primeira conversa. A gente olha junto o que vale levar para o sistema.</p></details>
@@ -464,8 +501,13 @@ form input,form select{width:100%;height:50px;border:1.5px solid #8d8676;border-
 /* CONFIGURAÇÃO DO BANCO DE CADASTROS (Supabase)
    Cole entre as aspas a Project URL e a Publishable key do seu projeto.
    A chave que entra aqui é a que começa com sb_publishable_. Nunca cole a que começa com sb_secret_. */
-const BANCO_URL = 'https://gvmocboaiaivhmduezdy.supabase.co';
-const BANCO_CHAVE = 'sb_publishable_1a6-sOGFvotK0NMHw21Ixw_rjMS2lRG';
+const BANCO_URL = 'https://mewdgxbrqdanewhrpycq.supabase.co';
+const BANCO_CHAVE = 'sb_publishable_uFlH8iIJQDdrV7T17LIWdQ_4c0HLxKL';
+/* IMPOSTOS DA CALCULADORA
+   Alíquotas da advocacia em 2027, no regime regular, já com a redução de 30% (LC 214/2025, art. 127). Fonte: OAB SP.
+   Quando mudarem, troque só estes dois números. */
+const CBS = 7.28;
+const IBS = 0.07;
 /* AGENDA DO GOOGLE
    Cole entre as aspas o link da página de agendamento (Google Agenda, Compartilhar, Copiar link).
    Vazio, o botão Agendar reunião abre o WhatsApp. */
@@ -601,20 +643,57 @@ $('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
 car.onkeydown=e=>{if(e.target===car&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();mv(e.key==='ArrowLeft'?-1:1)}};
 
 $('#fc').addEventListener('input',()=>$('#ec').textContent='');
-/* margem */
-const brl=(v,c=0)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}).replace('-','−');
-let tx=1; // CBS e IBS: 1 embutidos nos R$ 9.800, 2 somados à cobrança do cliente, 0 fora da conta
+/* calculadora */
+const brl=(c,s='')=>s+'R$\u00a0'+(Math.abs(c)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); // recebe centavos
+const men=c=>brl(c,c?'−\u00a0':'');
+const br=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const pc=v=>v.toFixed(1).replace('.',',').replace('-','−')+'%';
+const din=t=>{ // dinheiro como se digita aqui: 9800, 9.800, 9.800,50 ou 9800.50
+  t=t.replace(/[^\d.,]/g,'');
+  if(t.includes(','))t=t.replace(/\./g,'').replace(',','.').replace(/,/g,'');
+  else if(!/^\d*\.\d{0,2}$/.test(t))t=t.replace(/\./g,''); // ponto só é decimal quando vem um, com até 2 casas depois
+  return Math.min(parseFloat(t)||0,999999999)};
+const hrs=t=>Math.min(din(t),9999),por=t=>Math.min(parseFloat(t.replace(/[^\d.,]/g,'').replace(',','.'))||0,100);
+const val=i=>$('#'+i).value,put=(i,t)=>{const e=$('#'+i);if(e.textContent!==t)e.textContent=t};
+const DIN=['vc','r1','r2','r3'],PAR=[['n1','h1',hrs],['n2','h2',hrs],['n3','h3',hrs],['n4','h4',por]];
+let tx=1; // 1: CBS e IBS dentro do preço. 2: somados à cobrança do cliente. 0: escritório no Simples
 function conta(){
-  const h=[1,2,3].map(i=>+$('#h'+i).value),t=h[0]+h[1]+h[2],c=h[0]*25+h[1]*60+h[2]*150,o=+$('#h4').value,cbs=tx===1?9800-9800/1.0735:0,im=cbs+9800*o/100,s=9800-c-im,p=s/9800*100;
-  $('#o4').textContent=String(o).replace('.',',')+'%';$('#mi').textContent=brl(im);
-  h.forEach((v,i)=>$('#o'+(i+1)).textContent=v+'h');
-  $('#mp').textContent=(Math.round(p*10)/10).toFixed(1).replace('.',',').replace('-','−')+'%';$('#mb').style.width=Math.max(0,p)+'%';
-  $('#mc').textContent=brl(c);$('#mn').textContent=tx===2?`O cliente paga ${brl(9800*1.0735,2)}, com ${brl(9800*.0735,2)} de CBS e IBS destacados. Vale quando o contrato permite somar os tributos.`:tx===1?'A CBS e o IBS saem de dentro dos '+brl(9800)+'.':'Sem CBS e IBS nesta simulação.';$('#ms').textContent=brl(s);$('#mh').textContent=t?brl(9800/t,2):'Sem horas';
-  $('#mv').textContent=!t?'Ninguém trabalhou ainda. Bom demais para ser verdade.':p>=60?'Vale. Pode comemorar com moderação.':p>=30?'Ainda compensa. Mas fique de olho no relógio.':p>=0?'No limite. Hora de rever o próximo contrato.':'Você está pagando para trabalhar.';
+  const V=Math.round(din(val('vc'))*100),h=[1,2,3].map(i=>hrs(val('n'+i))),r=[1,2,3].map(i=>din(val('r'+i))),o=por(val('n4')),
+    t=h[0]+h[1]+h[2],base=tx===1?V/(1+(CBS+IBS)/100):V, // CBS e IBS não entram na própria base (LC 214/2025, art. 12, § 2º, I)
+    cbs=tx?Math.round(base*CBS/100):0,ibs=tx?Math.round(base*IBS/100):0,out=Math.round(V*o/100),hor=Math.round(h.reduce((s,x,i)=>s+x*r[i],0)*100),
+    paga=V+(tx===2?cbs+ibs:0),fica=paga-cbs-ibs-out-hor,p=V?Math.round(fica/V*1000)/10:0,
+    imp=out+(tx===1?cbs+ibs:0),tot=Math.max(V,hor+imp)||1,g=!V?'?%':p<-999?'−999%':pc(p),sob=brl(fica,fica<0?'−':'');
+  put('mp',g);$('#mp').className='big pc'+(g.length>6?' l':g.length>5||p<-999?' m':'');
+  const w=[hor/tot*100,imp/tot*100,Math.max(0,fica)/tot*100],b=$('#mb');[...b.children].forEach((e,i)=>e.style.width=w[i]+'%');b.setAttribute('aria-label',`Horas ${pc(w[0])}, impostos ${pc(w[1])}, o que sobra ${pc(w[2])}`);
+  put('kp',brl(paga));put('kc',tx?men(cbs+ibs):'No DAS');put('kd',tx?`CBS ${brl(cbs)} e IBS ${brl(ibs)}`:'Já vão dentro da guia');
+  put('kt',(tx?'Outros impostos':'DAS')+(o?` (${br(o)}%)`:''));put('ko',men(out));
+  put('kl',t?`Custo de ${br(t)} ${t===1?'hora':'horas'}`:'Custo das horas');put('kh',men(hor));
+  put('ms',sob);put('kn',sob);put('kq',g);put('mh',t&&V?brl(Math.round(V/t)):'Sem horas');
+  put('mv',!V?'Digite o valor do contrato para fazer a conta.':!t?'Ninguém trabalhou ainda. Bom demais para ser verdade.':p>=60?'Vale. Pode comemorar com moderação.':p>=30?'Ainda compensa. Mas fique de olho no relógio.':p>=0?'No limite. Hora de rever o próximo contrato.':'Você está pagando para trabalhar.');
+  put('te',tx===1?'O contrato não fala do imposto. Ele sai do seu valor.':tx===2?'O contrato permite somar os tributos. O cliente paga a mais.':'CBS e IBS vão dentro do DAS. Coloque abaixo a alíquota efetiva do seu.');
+  put('ol',tx?'Outros impostos':'Alíquota do seu DAS');put('os',tx?'ISS, IR, CSLL e INSS':'A efetiva, não a da tabela');
+  const f=V*(1+(CBS+IBS)/100);
+  put('mn',!V?'':tx===1?`Se o contrato permitisse somar os tributos, o cliente pagaria ${brl(Math.round(V*CBS/100)+Math.round(V*IBS/100)+V)} e a CBS não sairia do seu valor.`:tx===2?'Só vale quando o contrato permite somar os tributos aos honorários. Sem essa cláusula, use “Já no preço”.':'Optou por pagar CBS e IBS fora do DAS? Então use uma das outras duas opções e coloque o DAS em “Outros impostos”.');
 }
-[1,2,3,4].forEach(i=>$('#h'+i).oninput=conta);
-$$('[data-tx]').forEach(b=>b.onclick=()=>{tx=+b.dataset.tx;$$('[data-tx]').forEach(x=>x.setAttribute('aria-pressed',x===b));conta()});
-$$('[data-h]').forEach(b=>b.onclick=()=>{b.dataset.h.split(',').forEach((v,i)=>$('#h'+(i+1)).value=v);conta()});conta();
+const modo=v=>{tx=v;$$('[data-tx]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tx===v))};
+const horas=a=>a.forEach((v,i)=>$('#n'+(i+1)).value=$('#h'+(i+1)).value=v);
+$$('[data-al]').forEach(e=>e.textContent=br({t:CBS+IBS,c:CBS,i:IBS}[e.dataset.al])+'%');
+DIN.forEach(i=>{const e=$('#'+i);e.oninput=conta;e.onblur=()=>{const v=din(e.value);e.value=v%1?v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('pt-BR');conta()}});
+PAR.forEach(([n,h,le])=>{const e=$('#'+n),b=$('#'+h);b.oninput=()=>{e.value=br(+b.value);conta()};e.oninput=()=>{b.value=le(e.value);conta()};e.onblur=()=>{e.value=le(e.value).toLocaleString('pt-BR',{maximumFractionDigits:2,useGrouping:false});conta()}});
+$$('.mg .cx input').forEach(e=>{let novo=false;const sel=()=>e.setSelectionRange(0,e.value.length); // tocar no campo seleciona o número todo: é só digitar por cima
+  e.onfocus=()=>{novo=true;sel()};
+  e.onclick=()=>{ // o Safari desfaz a seleção logo depois do clique: refaz, a não ser que a pessoa tenha marcado só um pedaço ou já esteja digitando
+    const v=e.value,m=e.selectionEnd-e.selectionStart;if(!novo||(m&&m<v.length))return;novo=false;
+    for(const t of [0,80])setTimeout(()=>{if(document.activeElement===e&&e.value===v)sel()},t)};
+  e.onkeydown=k=>{novo=false;if(k.key==='Enter')e.blur()}});
+$$('[data-tx]').forEach(b=>b.onclick=()=>{modo(+b.dataset.tx);conta()});
+$$('[data-h]').forEach(b=>b.onclick=()=>{horas(b.dataset.h.split(',').map(Number));conta()});
+$('#kz').onclick=()=>{DIN.forEach(i=>$('#'+i).value=$('#'+i).defaultValue);horas([10,6,8]);$('#n4').value=$('#h4').value=0;modo(1);conta()};
+conta();
+addEventListener('pageshow',()=>{PAR.forEach(([n,h,le])=>$('#'+h).value=le(val(n)));conta()}); // ao voltar para a página, barra e número não se desencontram
+let den=false,vis=false;const mini=()=>$('#mini').classList.toggle('off',!den||vis); // no celular, o resultado acompanha quem mexe nos campos e some quando o painel aparece
+new IntersectionObserver(x=>{den=x[x.length-1].isIntersecting;mini()},{rootMargin:'0px 0px -150px 0px'}).observe($('.ctl'));
+new IntersectionObserver(x=>{const y=x[x.length-1];vis=y.intersectionRatio>=.7||y.boundingClientRect.top<0;mini()},{threshold:[0,.7]}).observe($('#mp'));
 
 /* planos */
 const PL=[
@@ -638,6 +717,9 @@ function open(plano){
 }
 const route=()=>{if(location.hash==='#cadastro')open()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#cadastro"]');if(a){e.preventDefault();open(a.dataset.plano)}});
+let mexeu=false;for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,()=>mexeu=true,{once:true,passive:true});
+const alvo=()=>{const a=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(a&&!mexeu)a.scrollIntoView({block:'start',behavior:'instant'})};
+Promise.all([document.fonts?.ready,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))]).then(()=>{alvo();setTimeout(()=>{alvo();document.documentElement.classList.add('pronto')},350)}); // as fontes mudam a altura da página: só depois delas a posição é certa
 addEventListener('hashchange',route);$('#fx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const zap=t=>`https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
 const res=h=>{fc.hidden=true;rs.innerHTML=h;rs.hidden=false;rs.focus()};
