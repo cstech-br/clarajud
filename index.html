@@ -38,7 +38,7 @@ button{cursor:pointer}
 .dark{background:var(--k);color:var(--w)}.dark .lead{color:#c9c4b8}.dark .bt.o:hover{background:rgba(255,255,255,.12)}
 .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600;background:var(--gl);color:#5b3f08;white-space:nowrap}
 .tag.r{background:#fbe3e0;color:#8f1d16}.tag.v{background:#ddf0e4;color:#14592f}
-.nt{font-size:14px;color:#6b665c}.dark .nt{color:#a8a294}
+.nt{font-size:14px;color:#6b665c}.dark .nt,.rt .nt{color:#c9c4b8}
 .logo{display:inline-flex;align-items:baseline;gap:7px;text-decoration:none;line-height:1}
 .logo b{font:400 38px/1 Allura,cursive;color:var(--gd);-webkit-text-stroke:.5px currentColor}.logo i{font:600 14px/1 Lora,serif;letter-spacing:.28em}
 .dark .logo b{color:var(--g)}
@@ -64,13 +64,14 @@ button{cursor:pointer}
 .nav .in{max-width:none;display:flex;align-items:center;gap:28px;height:72px}
 .nav nav{display:flex;gap:26px;margin-left:auto}.nav nav a{text-decoration:none;font-size:16px;font-weight:500;padding:10px 0}.nav nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--g)}
 .nav .ac{display:flex;gap:10px}.nav .bt{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:1180px){.nav nav{gap:18px}.nav .ah{display:none}}
 @media(max-width:940px){.nav nav{display:none}.nav .ac{margin-left:auto}}
 @media(max-width:480px){.nav .in{height:64px;gap:8px}.nav .ac{gap:4px}.nav .bt{padding:0 13px;font-size:15px}.logo b{font-size:33px}.logo i{font-size:12px;letter-spacing:.2em}}
 </style>
 <header class="nav"><div class="in">
   <a class="logo" href="#inicio" aria-label="ClaraJud, início"><b>Clara</b><i>JUD</i></a>
   <nav aria-label="Seções"><a href="#assine">Como funciona</a><a href="#automacoes">Automações</a><a href="#sistema">O sistema</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
-  <div class="ac"><a class="bt" href="#cadastro">Cadastrar escritório</a></div>
+  <div class="ac"><a class="bt o ah" href="#agenda">Agendar reunião</a><a class="bt" href="#cadastro">Cadastrar escritório</a></div>
 </div></header>
 
 <main id="inicio">
@@ -237,8 +238,8 @@ button{cursor:pointer}
 .scr{flex:1;background:#fff;border-radius:10px;padding:clamp(16px,2.6vw,32px);box-shadow:0 24px 40px -24px rgba(90,60,0,.45);font-size:15px;display:flex;flex-direction:column;gap:16px}
 .scr h3{font:600 clamp(23px,2.6vw,32px)/1.2 Lora,serif}
 .scr table{width:100%;border-collapse:collapse}.scr th{text-align:left;color:#6b665c;font-weight:500;padding:8px 8px 8px 0}.scr td{border-top:1px solid var(--l);padding:12px 8px 12px 0}
-.brs{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,2vw,22px);height:210px;align-items:end}
-.brs div{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:13px;gap:5px}.brs i{display:block;background:#e6d3a3}.brs div:last-child i{background:var(--g)}
+.brs{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,2vw,22px);height:150px;align-items:end}
+.brs div{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:12.5px;gap:5px;white-space:nowrap}.brs i{display:block;background:#e6d3a3}.brs div:last-child i{background:var(--g)}
 .pb{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
 .pb .rw{padding:12px}.pb .rw.on{background:var(--gl)}
 @media(max-width:620px){.car{align-items:flex-start}.x{display:none}.pb{grid-template-columns:1fr}.kp b{font-size:18px}.scr table{font-size:14px}}
@@ -261,9 +262,10 @@ button{cursor:pointer}
         <div class="rw"><span><b>Roberto Almeida</b><small>TJSP, 2ª Vara da Família</small></span><span class="tag v">Triada</span></div>
         <div class="rw"><span><b>Editora Alfa</b><small>TRT2, 12ª Vara</small></span><span class="tag">Aguardando</span></div></div>
         <div><p class="dj">“Fica a parte intimada para, no prazo legal de 15 dias úteis, apresentar suas contrarrazões.”</p><p style="margin:14px 0">Publicada em 3 de março.<br>Vencimento sugerido: <b>24 de março</b>.</p><div class="ap"><p>Criar a tarefa?</p><button type="button" data-ok="Criada">Criar</button></div></div></div></div></figure>
-    <figure><figcaption><b>Financeiro.</b> O que entrou, o que falta entrar e quem precisa de um lembrete.</figcaption>
+    <figure><figcaption><b>Financeiro.</b> O que entrou, o que falta entrar e quanto de CBS vai em cada honorário.</figcaption>
       <div class="scr"><h3>Financeiro</h3><div class="kp"><div><b>R$ 84.500</b><span>recebido no mês</span></div><div><b>R$ 18.250</b><span>a receber</span></div><div><b>R$ 12.450</b><span>em atraso</span></div></div>
-      <div class="brs" id="brs" role="img" aria-label="Recebimentos por mês, de julho a dezembro, de 38 mil a 84,5 mil reais"></div></div></figure>
+      <div class="brs" id="brs" role="img" aria-label="Recebimentos por mês, de julho a dezembro, de 38 mil a 84,5 mil reais"></div>
+      <table><thead><tr><th>Janeiro</th><th>Honorário</th><th>CBS e IBS</th><th>Total</th></tr></thead><tbody><tr><td>Souza &amp; Lima</td><td>6.500,00</td><td>477,75</td><td>6.977,75</td></tr><tr><td>Maria Helena</td><td>2.800,00</td><td>205,80</td><td>3.005,80</td></tr></tbody></table></div></figure>
   </div>
   <div class="in"><p class="nt">Telas com dados de exemplo.</p></div>
 </section>
@@ -303,10 +305,11 @@ button{cursor:pointer}
 .mg label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-weight:600;font-size:17px}.mg label small{font-weight:400;color:#6b665c;font-size:14px}.mg output{font-weight:850;font-stretch:66%;font-size:28px;line-height:1}
 .mg input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:#7a5610;cursor:pointer}
 .mg .pz{display:flex;flex-wrap:wrap;gap:10px}.mg .pz .bt{min-height:46px;padding:0 16px;font-size:16px}
+.mg .tx2 p{margin-bottom:8px}.mg .tx2 .sw2{display:grid;grid-template-columns:1.1fr 1.3fr .7fr}.mg .tx2 .sw2 button{padding:0 6px;font-size:15px}
 .mg .rt{background:var(--k);color:#fff;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .mg .pc{font-size:clamp(92px,13vw,190px);line-height:.82;color:var(--g);font-variant-numeric:tabular-nums}
 .mg .br{height:16px;background:#4a453b;overflow:hidden}.mg .br i{display:block;height:100%;background:var(--g);transition:width .25s}
-.mg dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mg dt{color:#c9c4b8;font-size:15px}.mg dd{font-weight:650;font-size:clamp(17px,1.7vw,22px);white-space:nowrap}
+.mg dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.mg dt{color:#c9c4b8;font-size:15px}.mg dd{font-weight:650;font-size:clamp(17px,1.7vw,22px);white-space:nowrap}
 .mg .vd{font-size:20px;font-weight:550;line-height:1.35;min-height:2.7em}
 @media(max-width:860px){.mg .hd,.mg .gr{grid-template-columns:1fr}}
 @media(max-width:430px){.mg dl{grid-template-columns:1fr;gap:6px}.mg dl div{display:flex;justify-content:space-between}}
@@ -323,23 +326,27 @@ button{cursor:pointer}
 .pl li svg{margin-top:3px;stroke:var(--gd)}.pl .k li svg{stroke:var(--g)}
 .pl .c .bt{margin-top:auto;white-space:normal;text-align:center}
 .pl .all{margin:18px 0 0;color:var(--t)}
+.pl .px{font-weight:650;background:var(--g);color:var(--k);padding:7px 11px;align-self:flex-start}
+.pg{display:grid;grid-template-columns:1.1fr 1.5fr 1fr 1fr;margin-top:clamp(56px,7vw,96px);gap:0}.pg h3{font-size:clamp(34px,4vw,56px);padding-right:20px}.pg>div{padding:22px;border:2px solid var(--k)}.pg>div+div{border-left:0}.pg .on{background:var(--g)}.pg b{display:block;font-weight:850;font-stretch:66%;font-size:32px;line-height:1.05;margin-bottom:6px}.pg span{line-height:1.4;display:block}
 .ad{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px 60px;margin-top:clamp(56px,7vw,96px)}.ad h3{font-size:clamp(34px,4vw,56px)}
 .ad dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--k);padding:14px 0}.ad dt{font-weight:650}.ad dt small{display:block;font-weight:400;color:var(--t);font-size:15px}.ad dd{font-weight:850;font-stretch:66%;font-size:26px;white-space:nowrap;flex:none}
-@media(max-width:900px){.pl .gr{grid-template-columns:1fr}.pl .c+.c{border-left:0;border-top:2px solid var(--k)}.ad{grid-template-columns:1fr}.pl .pr{font-size:96px}}
+@media(max-width:900px){.pg{grid-template-columns:1fr}.pg h3{margin-bottom:20px}.pg>div+div{border-left:2px solid var(--k);border-top:0}.pl .gr{grid-template-columns:1fr}.pl .c+.c{border-left:0;border-top:2px solid var(--k)}.ad{grid-template-columns:1fr}.pl .pr{font-size:96px}}
 </style>
 <section class="mg gold" id="honorarios" data-sw>
   <div class="in">
-    <div class="hd"><h2 data-b="t">Esse contrato vale a pena?</h2><p class="lead" data-b>Cada pessoa liga o cronômetro dentro da tarefa e a Clara faz a conta. Mexa nas horas e veja o mesmo contrato de R$ 9.800 mudar de cara.</p></div>
+    <div class="hd"><h2 data-b="t">Esse contrato vale a pena?</h2><p class="lead" data-b>Cada pessoa liga o cronômetro dentro da tarefa e a Clara faz a conta, com CBS e tudo. Mexa nas horas e nos impostos e veja o mesmo contrato de R$ 9.800 mudar de cara.</p></div>
     <div class="gr" data-b>
       <div class="ctl">
         <label for="h1">Estagiário<output id="o1" for="h1">10h</output><small>R$ 25 por hora</small><input type="range" id="h1" min="0" max="60" value="10"></label>
         <label for="h2">Operações<output id="o2" for="h2">6h</output><small>R$ 60 por hora</small><input type="range" id="h2" min="0" max="60" value="6"></label>
         <label for="h3">Advogada<output id="o3" for="h3">8h</output><small>R$ 150 por hora</small><input type="range" id="h3" min="0" max="60" value="8"></label>
+        <div class="tx2"><p id="tl"><b>CBS e IBS nos honorários</b> 7,35% em 2027</p><div class="sw2" role="group" aria-labelledby="tl"><button type="button" data-tx="1" aria-pressed="true">Já no preço</button><button type="button" data-tx="2" aria-pressed="false">Cobrar à parte</button><button type="button" data-tx="0" aria-pressed="false">Sem</button></div></div>
+        <label for="h4">Outros impostos<output id="o4" for="h4">0%</output><small>ISS, IR, CSLL ou Simples</small><input type="range" id="h4" min="0" max="25" step="0.5" value="0"></label>
         <div class="pz"><button class="bt o" type="button" data-h="10,6,8">Caso tranquilo</button><button class="bt o" type="button" data-h="20,20,40">Caso que não acaba</button></div>
-        <p class="nt">Custos fictícios, sem custos diretos. No sistema, você usa os seus. Cálculo automático nos planos Gestão e Escala.</p>
+        <p class="nt">Simulação com custos fictícios. Em 2027, a advocacia no regime regular paga CBS de 7,28% e IBS de 0,07%, sem contar créditos. No Simples, a conta muda. Confirme com o seu contador. Cálculo automático nos planos Gestão e Escala.</p>
       </div>
-      <div class="rt"><p>Margem do contrato</p><p class="big pc" id="mp">81,5%</p><div class="br"><i id="mb" style="width:81.5%"></i></div><p class="vd" id="mv"></p>
-        <dl><div><dt>Custo das horas</dt><dd id="mc"></dd></div><div><dt>O que sobra</dt><dd id="ms"></dd></div><div><dt>Hora efetiva</dt><dd id="mh"></dd></div></dl></div>
+      <div class="rt"><p>Margem do contrato</p><p class="big pc" id="mp">81,5%</p><div class="br"><i id="mb" style="width:81.5%"></i></div><p class="vd" id="mv"></p><p class="nt" id="mn"></p>
+        <dl><div><dt>Custo das horas</dt><dd id="mc"></dd></div><div><dt>Impostos do seu bolso</dt><dd id="mi"></dd></div><div><dt>O que sobra</dt><dd id="ms"></dd></div><div><dt>Hora efetiva</dt><dd id="mh"></dd></div></dl></div>
     </div>
   </div>
 </section>
@@ -349,6 +356,10 @@ button{cursor:pointer}
     <div class="hd"><h2 data-b="t">Um plano para cada momento</h2><div class="sw2" role="group" aria-label="Forma de contratação"><button type="button" data-an="0" aria-pressed="true">Mensal</button><button type="button" data-an="1" aria-pressed="false">Anual</button></div></div>
     <div class="gr" id="plg"></div>
     <p class="all">Todos os planos têm login em duas etapas, histórico que ninguém apaga, várias áreas do Direito e cronômetro na tarefa.</p>
+    <div class="pg"><h3>Pague do seu jeito</h3>
+      <div class="on"><b>Pix recorrente</b><span>5% de desconto no plano mensal. Você autoriza uma vez e a cobrança se repete sozinha.</span></div>
+      <div><b>Cartão</b><span>Pelo preço da tabela.</span></div>
+      <div><b>Boleto</b><span>Pelo preço da tabela.</span></div></div>
     <div class="ad"><h3>Cresça quando precisar</h3><dl>
       <div><dt>Usuário extra<small>Acima do limite do plano</small></dt><dd>R$ 35/mês</dd></div>
       <div><dt>Publicações no Gestão<small>Monitora 1 OAB</small></dt><dd>R$ 99/mês</dd></div>
@@ -381,14 +392,32 @@ footer .logo{margin-right:auto}footer a:not(.logo){text-decoration:none;padding:
     <details><summary>Dá para usar os meus modelos?</summary><p>Sim. Contratos, procurações e mensagens seguem os modelos do seu escritório, com os seus termos.</p></details>
     <details><summary>Como ela encontra as minhas publicações?</summary><p>Pelo número da OAB. O plano Escala já inclui 2 OABs, e no Gestão dá para adicionar uma. O vencimento aparece como sugestão, e a confirmação do prazo é sempre da advogada ou do advogado.</p></details>
     <details><summary>O estagiário vê quanto eu cobro?</summary><p>Não. Ele vê o cronômetro e as próprias horas. Custo por hora, valor do contrato e margem ficam só para quem tem acesso ao Financeiro.</p></details>
+    <details><summary>A Clara calcula a CBS dos honorários?</summary><p>Sim, nos planos Gestão e Escala. Você informa o regime e as alíquotas do escritório, e ela mostra o imposto em cada honorário e o que sobra de verdade. A apuração oficial continua com o seu contador.</p></details>
+    <details><summary>Quais são as formas de pagamento?</summary><p>Pix recorrente, cartão e boleto. No Pix recorrente do plano mensal, você tem 5% de desconto.</p></details>
     <details><summary>Tem fidelidade?</summary><p>No plano mensal, não.</p></details>
     <details><summary>Já tenho tudo em planilha. E agora?</summary><p>Traga a planilha para a primeira conversa. A gente olha junto o que vale levar para o sistema.</p></details>
   </div></div>
 </section>
 
+<style>
+.ag{padding:clamp(72px,10vw,140px) 0}
+.ag .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,100px);align-items:end}.ag .lead{margin-top:24px}
+.ag .ds{display:grid;grid-template-columns:1fr 1fr;background:var(--g);color:var(--k)}.ag .ds div{padding:clamp(20px,2.6vw,34px)}.ag .ds div+div{border-left:2px solid var(--k)}
+.ag .ds b{display:block;font-weight:850;font-stretch:66%;font-size:clamp(46px,5.6vw,84px);line-height:.95}
+.ag .ds+a{width:100%;min-height:60px;font-size:19px;background:#fff;color:var(--k);border-color:#fff}
+.ag iframe{display:block;width:100%;height:720px;border:0;background:#fff;margin-top:40px}
+@media(max-width:820px){.ag .gr{grid-template-columns:1fr}}
+</style>
+<section class="ag dark" id="agenda" data-sw>
+  <div class="in"><div class="gr">
+    <div><h2 data-b="t">Quinze minutos. Só isso.</h2><p class="lead" data-b>Escolha um horário, conte onde o escritório trava e veja o que a Clara pode assumir primeiro.</p></div>
+    <div data-b><div class="ds"><div><b>Terça</b>das 11h às 14h</div><div><b>Quinta</b>das 11h às 14h</div></div><a class="bt" id="agb" target="_blank" rel="noopener" href="https://wa.me/5512996693368">Agendar reunião</a></div>
+  </div><div id="agf"></div></div>
+</section>
+
 <section class="fim2 gold" data-sw>
   <div class="in"><h2 data-b="t">Volte a advogar.</h2>
-  <div class="f"><p class="lead" data-b>Conte como é a rotina do seu escritório e a gente mostra o que a Clara pode assumir primeiro.</p><div class="cta"><a class="bt" href="#cadastro">Cadastrar escritório</a><a class="bt o" href="https://wa.me/5512996693368" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div></div>
+  <div class="f"><p class="lead" data-b>Conte como é a rotina do seu escritório e a gente mostra o que a Clara pode assumir primeiro.</p><div class="cta"><a class="bt" href="#cadastro">Cadastrar escritório</a><a class="bt o" href="#agenda">Agendar reunião</a></div></div></div>
 </section>
 </main>
 <footer class="dark"><div class="in"><a class="logo" href="#inicio" aria-label="ClaraJud, início"><b>Clara</b><i>JUD</i></a><a href="https://www.instagram.com/clarajud.br/" target="_blank" rel="noopener">Instagram @clarajud.br</a><a href="https://wa.me/5512996693368" target="_blank" rel="noopener">WhatsApp (12) 99669-3368</a><a href="https://cstech-br.github.io" target="_blank" rel="noopener">Um sistema da CS Tech</a></div></footer>
@@ -437,6 +466,10 @@ form input,form select{width:100%;height:50px;border:1.5px solid #8d8676;border-
    A chave que entra aqui é a que começa com sb_publishable_. Nunca cole a que começa com sb_secret_. */
 const BANCO_URL = 'https://gvmocboaiaivhmduezdy.supabase.co';
 const BANCO_CHAVE = 'sb_publishable_1a6-sOGFvotK0NMHw21Ixw_rjMS2lRG';
+/* AGENDA DO GOOGLE
+   Cole entre as aspas o link da página de agendamento (Google Agenda, Compartilhar, Copiar link).
+   Vazio, o botão Agendar reunião abre o WhatsApp. */
+const AGENDA_URL = '';
 const WHATS = '5512996693368';
 </script>
 <script>
@@ -543,7 +576,7 @@ const fl=(a,b)=>`<div class="fl" data-b><span>${a}</span><b>${b}</b></div>`, rw=
 const AU=[
  ['Contratos','Escolha o modelo e o cliente. As cláusulas chegam preenchidas, no padrão do seu escritório.',fl('Modelo','Honorários, ação cível')+fl('Cliente','Marcos Andrade')+fl('Valor','R$ 4.000 em 5 parcelas')+fl('Vencimento','Todo dia 10')+fl('Situação','<span class="tag v">Pronto para assinar</span>')],
  ['Procurações','O CPF do cliente é digitado uma vez na vida. Depois disso, é com a Clara.',fl('Outorgante','Maria Helena Costa')+fl('Dados','<span class="tag">Puxados do cadastro</span>')+fl('Outorgada','Dra. Beatriz Moura')+fl('Poderes','Foro em geral, com os especiais do seu modelo')+fl('Situação','<span class="tag v">Pronta para assinar</span>')],
- ['Honorários','Contrato assinado é parcela lançada. Ninguém precisa lembrar de abrir o financeiro.',rw('Parcela 1 de 5','R$ 800, 10 de janeiro','Paga','v')+rw('Parcela 2 de 5','R$ 800, 10 de fevereiro','Paga','v')+rw('Parcela 3 de 5','R$ 800, 10 de março','Lembrete enviado')+rw('Parcela 4 de 5','R$ 800, 10 de abril','A vencer')+rw('Parcela 5 de 5','R$ 800, 10 de maio','A vencer')],
+ ['Honorários','Contrato assinado é parcela lançada, com o imposto já separado. Ninguém precisa lembrar de abrir o financeiro.',rw('Parcela 1 de 5','R$ 800, 10 de janeiro','Paga','v')+rw('Parcela 2 de 5','R$ 800, 10 de fevereiro','Paga','v')+rw('Parcela 3 de 5','R$ 800, 10 de março','Lembrete enviado')+rw('Parcelas 4 e 5','R$ 800 cada, abril e maio','A vencer')+rw('CBS e IBS por parcela','7,35%, destacados à parte','R$ 58,80')],
  ['Cobrança','Ela lembra antes, no dia e depois. Sem climão, porque quem cobra não é você.','<div class="bal m" data-b>Oi, Roberto! A parcela 3 de 5 vence amanhã. Segue o link.<small>Um dia antes</small></div><div class="bal" data-b>ah, mas amanhã é Natal kkkk</div><div class="bal m" data-b>Feliz Natal, Roberto! O link funciona no feriado também.<small>No dia</small></div><div class="bal" data-b>kkkk paguei</div><div class="rw" data-b><span><b>Parcela 3 de 5</b></span><span class="tag v">Baixa feita</span></div>'],
  ['Publicações','A Clara lê os diários pela sua OAB, acha o que é seu e sugere o prazo.','<p class="dj" data-b>[...] Intime-se a parte apelada, na pessoa de sua advogada, <mark>Beatriz Moura</mark>, para apresentar contrarrazões no prazo de <mark>15 dias úteis</mark> [...]</p>'+fl('Processo','Souza &amp; Lima')+fl('Publicação','3 de março')+fl('Vencimento','24 de março <span class="tag">Sugerido</span>')],
  ['Tarefas','Cada andamento vira tarefa com dono e data. O post-it no monitor pode descansar.',rw('Pedir documentos ao cliente','Ana, hoje','Feita','v')+rw('Organizar a pasta do caso','Clara, hoje','Feita','v')+rw('Revisar a inicial','Dra. Beatriz, quinta','Em revisão')+rw('Protocolar','Pedro, sexta','Agendada')]];
@@ -570,24 +603,32 @@ car.onkeydown=e=>{if(e.target===car&&/Arrow(Left|Right)/.test(e.key)){e.preventD
 $('#fc').addEventListener('input',()=>$('#ec').textContent='');
 /* margem */
 const brl=(v,c=0)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}).replace('-','−');
+let tx=1; // CBS e IBS: 1 embutidos nos R$ 9.800, 2 somados à cobrança do cliente, 0 fora da conta
 function conta(){
-  const h=[1,2,3].map(i=>+$('#h'+i).value),t=h[0]+h[1]+h[2],c=h[0]*25+h[1]*60+h[2]*150,s=9800-c,p=s/9800*100;
+  const h=[1,2,3].map(i=>+$('#h'+i).value),t=h[0]+h[1]+h[2],c=h[0]*25+h[1]*60+h[2]*150,o=+$('#h4').value,cbs=tx===1?9800-9800/1.0735:0,im=cbs+9800*o/100,s=9800-c-im,p=s/9800*100;
+  $('#o4').textContent=String(o).replace('.',',')+'%';$('#mi').textContent=brl(im);
   h.forEach((v,i)=>$('#o'+(i+1)).textContent=v+'h');
   $('#mp').textContent=(Math.round(p*10)/10).toFixed(1).replace('.',',').replace('-','−')+'%';$('#mb').style.width=Math.max(0,p)+'%';
-  $('#mc').textContent=brl(c);$('#ms').textContent=brl(s);$('#mh').textContent=t?brl(9800/t,2):'Sem horas';
+  $('#mc').textContent=brl(c);$('#mn').textContent=tx===2?`O cliente paga ${brl(9800*1.0735,2)}, com ${brl(9800*.0735,2)} de CBS e IBS destacados. Vale quando o contrato permite somar os tributos.`:tx===1?'A CBS e o IBS saem de dentro dos '+brl(9800)+'.':'Sem CBS e IBS nesta simulação.';$('#ms').textContent=brl(s);$('#mh').textContent=t?brl(9800/t,2):'Sem horas';
   $('#mv').textContent=!t?'Ninguém trabalhou ainda. Bom demais para ser verdade.':p>=60?'Vale. Pode comemorar com moderação.':p>=30?'Ainda compensa. Mas fique de olho no relógio.':p>=0?'No limite. Hora de rever o próximo contrato.':'Você está pagando para trabalhar.';
 }
-[1,2,3].forEach(i=>$('#h'+i).oninput=conta);
+[1,2,3,4].forEach(i=>$('#h'+i).oninput=conta);
+$$('[data-tx]').forEach(b=>b.onclick=()=>{tx=+b.dataset.tx;$$('[data-tx]').forEach(x=>x.setAttribute('aria-pressed',x===b));conta()});
 $$('[data-h]').forEach(b=>b.onclick=()=>{b.dataset.h.split(',').forEach((v,i)=>$('#h'+(i+1)).value=v);conta()});conta();
 
 /* planos */
 const PL=[
- ['Essencial',149,129,'Para acabar com o lançamento manual.','Até 4 usuários',['Painel do dia, tarefas e prazos','Clientes e processos de todas as áreas','Tarefas criadas quando o contrato é assinado','Checagens em 30, 90 e 180 dias úteis','Modelos básicos editáveis']],
- ['Gestão',279,239,'Para cobrar em dia e saber se o contrato compensa.','Até 5 usuários',['Tudo do Essencial','Financeiro e régua de cobrança','E-mails ao cliente com aprovação','Margem de cada contrato','Relatórios financeiros e básicos','Modelos completos e ações em massa']],
+ ['Essencial',149,129,'Para acabar com o lançamento manual.','Até 2 usuários',['Painel do dia, tarefas e prazos','Clientes e processos de todas as áreas','Tarefas criadas quando o contrato é assinado','Checagens em 30, 90 e 180 dias úteis','Modelos básicos editáveis']],
+ ['Gestão',279,239,'Para cobrar em dia e saber se o contrato compensa.','Até 5 usuários',['Tudo do Essencial','Financeiro com CBS, impostos e régua de cobrança','E-mails ao cliente com aprovação','Margem de cada contrato','Relatórios financeiros e básicos','Modelos completos e ações em massa']],
  ['Escala',369,319,'Para centralizar publicações e a gestão inteira.','Até 8 usuários e 2 OABs',['Tudo do Gestão','Publicações de 2 OABs','Busca por CNJ, CPF e CNPJ','Margem por área do Direito','Exportação de horas faturáveis','Relatórios completos','Pacote internacional']]];
 let an=0;const ck='<svg width="20" height="18" fill="none" stroke-width="3" aria-hidden="true"><path d="m3 9 5 5 9-11"/></svg>';
-const planos=()=>{$('#plg').innerHTML=PL.map((p,i)=>`<div class="c${i===1?' k':''}"><h3>${p[0]}</h3><p>${p[3]}</p><p class="pr"><sup>R$</sup>${p[1+an]}</p><p>${an?`por mês no plano anual. No mensal, R$ ${p[1]}.`:`por mês. No anual, R$ ${p[2]} por mês.`}</p><p class="us">${p[4]}</p><ul>${p[5].map(x=>`<li>${ck}<span>${x}</span></li>`).join('')}</ul><a class="bt ${i===1?'g':'o'}" href="#cadastro" data-plano="${p[0]}">Quero o ${p[0]}</a></div>`).join('')};
+const planos=()=>{$('#plg').innerHTML=PL.map((p,i)=>`<div class="c${i===1?' k':''}"><h3>${p[0]}</h3><p>${p[3]}</p><p class="pr"><sup>R$</sup>${p[1+an]}</p><p>${an?`por mês no plano anual. No mensal, R$ ${p[1]}.`:`por mês. No anual, R$ ${p[2]} por mês.`}</p>${an?'':`<p class="px">No Pix recorrente, R$ ${(p[1]*.95).toFixed(2).replace('.',',')}</p>`}<p class="us">${p[4]}</p><ul>${p[5].map(x=>`<li>${ck}<span>${x}</span></li>`).join('')}</ul><a class="bt ${i===1?'g':'o'}" href="#cadastro" data-plano="${p[0]}">Quero o ${p[0]}</a></div>`).join('')};
 planos();$$('[data-an]').forEach(b=>b.onclick=()=>{an=+b.dataset.an;$$('[data-an]').forEach(x=>x.setAttribute('aria-pressed',x===b));planos()});
+
+/* agenda */
+if(AGENDA_URL){const u=AGENDA_URL.trim();$('#agb').href=u;
+  if(/^https:\/\/calendar\.google\.com\//.test(u)){const f=document.createElement('iframe');f.title='Escolha o horário da reunião';f.loading='lazy';f.src=u+(u.includes('?')?'&':'?')+'gv=true';$('#agf').append(f)}
+}else $('#agb').href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Quero agendar uma reunião de 15 minutos sobre o ClaraJud. Posso na terça ou na quinta, entre 11h e 14h. Qual horário está livre?')}`;
 
 /* cadastro */
 const dlg=$('#dlg'),fc=$('#fc'),rs=$('#rs'),mail=v=>/^\S+@\S+\.\S+$/.test(v);
@@ -623,7 +664,7 @@ fc.onsubmit=async e=>{e.preventDefault();const g=i=>$('#'+i).value.trim(),n=g('c
   const ok=g('site')?true:await gravar(d); // campo invisível preenchido = robô de spam
   b.disabled=false;b.textContent='Cadastrar escritório';
   const t=`Olá! Quero cadastrar meu escritório no ClaraJud.\nNome: ${n}\nE-mail: ${m}\nWhatsApp: ${w}\n${d.escritorio?'Escritório: '+d.escritorio+'\n':''}Pessoas: ${d.pessoas}\nO que mais toma tempo: ${d.dor}\nPlano: ${d.plano}`;
-  if(ok){fc.reset();res(`<h3>Cadastro recebido, ${a}</h3><p>A nossa equipe vai chamar você no WhatsApp para combinar a primeira conversa.</p><p>Tem pressa? Pode chamar primeiro.</p><a class="bt o" target="_blank" rel="noopener" href="${esc(zap('Olá! Acabei de cadastrar meu escritório no site do ClaraJud. Meu nome é '+n+'.'))}">Chamar no WhatsApp</a>`)}
+  if(ok){fc.reset();res(`<h3>Cadastro recebido, ${a}</h3><p>A nossa equipe vai chamar você no WhatsApp para combinar a primeira conversa.</p><p>Se preferir, já escolha um horário de 15 minutos.</p><a class="bt g" href="#agenda" onclick="document.getElementById('dlg').close()">Agendar reunião</a><a class="bt o" target="_blank" rel="noopener" href="${esc(zap('Olá! Acabei de cadastrar meu escritório no site do ClaraJud. Meu nome é '+n+'.'))}">Chamar no WhatsApp</a>`)}
   else res(`<h3>Falta só enviar, ${a}</h3><p>A Clara já preencheu a mensagem. Envie pelo WhatsApp e a nossa equipe responde para combinar a primeira conversa.</p><blockquote>${esc(t)}</blockquote><a class="bt g" target="_blank" rel="noopener" href="${esc(zap(t))}">Enviar no WhatsApp</a><p class="nt">Vai para (12) 99669-3368.</p>`)};
 route();
 }
