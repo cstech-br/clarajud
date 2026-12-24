@@ -115,7 +115,9 @@
   .palco{padding-inline:20px}
   .cn-docs{gap:var(--e4)}.cn-docs .cn-doc{padding:14px}
   .cn-docs .cn-doc div{display:block}.cn-docs .cn-doc dd{text-align:left}
+  #tb-proc :is(td,th):nth-child(4){display:none} /* o andamento já está na ficha ao lado */
 }
+@media(min-width:1024px) and (max-width:1179px){#tb-proc :is(td,th):nth-child(2){display:none}}
 /* peças da cena entram em sequência, só quando a cena está rodando */
 @media(prefers-reduced-motion:no-preference){
   .cena.viva .cena-v,.cena.viva .cena-c{animation:surge var(--troca) ease-out both}.cena.viva .cena-c{animation-delay:160ms}

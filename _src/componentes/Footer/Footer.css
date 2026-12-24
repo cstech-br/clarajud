@@ -1,4 +1,4 @@
-.rodape-in{display:grid;gap:var(--e12);padding:var(--e16) max(var(--margem),calc((100vw - 1280px)/2)) var(--e8)}
+.rodape-in{display:grid;gap:var(--e12);padding:var(--e16) max(var(--margem),calc((100% - 1280px)/2)) var(--e8)}
 .rodape .logo{color:var(--marfim);width:max-content}
 .rodape-m p{margin-top:var(--e3);color:var(--claro-2);font-size:15px;line-height:1.55;max-width:20em}
 .rodape nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e8) var(--e4)}

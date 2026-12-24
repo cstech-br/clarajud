@@ -5,7 +5,7 @@
   .topo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ocre);transform:scaleX(0);transform-origin:0 50%;animation:leitura linear both;animation-timeline:scroll(root)}
   @keyframes leitura{to{transform:none}}
 }
-.topo-in{display:flex;align-items:center;gap:var(--e3);height:var(--topo);padding-inline:max(var(--margem),calc((100vw - 1280px)/2))}
+.topo-in{display:flex;align-items:center;gap:var(--e3);height:var(--topo);padding-inline:max(var(--margem),calc((100% - 1280px)/2))}
 .logo{display:block;color:var(--preto);border-radius:4px}
 .lg-c{fill:var(--logo,#A97C14);stroke:var(--logo,#A97C14);stroke-width:1}
 .lg-j{fill:currentColor}
