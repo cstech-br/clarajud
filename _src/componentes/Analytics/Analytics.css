@@ -1,0 +1,5 @@
+/* aviso de cookies: uma faixa pequena, no canto, sem cobrir a abertura */
+.ck{position:fixed;z-index:50;left:var(--e4);bottom:var(--e4);display:grid;gap:var(--e3);width:min(420px,calc(100vw - 32px));padding:var(--e4) 18px 18px;border:1px solid var(--borda);border-radius:var(--raio-g);background:var(--branco);box-shadow:0 24px 64px -24px rgba(23,23,19,.4);font-size:var(--t-aux);line-height:1.5}
+.ck>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}
+.ck .bt{min-height:44px}
+@media(prefers-reduced-motion:no-preference){.ck:not([hidden]){animation:sobe 400ms var(--curva) 1.2s both}}

@@ -1,0 +1,50 @@
+@media(min-width:1024px){.cab>.planos-alt{grid-column:8/-1;justify-self:end}}
+.pl-g{display:grid;gap:var(--e4)}
+.pl{display:flex;flex-direction:column;padding:28px;border:1px solid var(--borda);border-radius:var(--raio-g);background:var(--branco);transition:border-color var(--medio),transform var(--medio) var(--curva)}
+.pl.escuro{background:var(--preto);border-color:var(--preto)}
+@media(hover:hover){.pl:hover{border-color:var(--ocre);transform:translateY(-2px)}}
+.pl h3{font:400 1.75rem/1.12 var(--serifa);letter-spacing:-.012em}
+.pl-p{margin-top:6px;color:var(--texto-2);line-height:1.5}
+.escuro .pl-p{color:var(--claro-2)}
+.pl-v{display:flex;align-items:baseline;gap:6px;margin-top:var(--e6);font-size:1.125rem;line-height:1}
+.pl-v b{font-size:3.5rem;font-weight:500;letter-spacing:-.045em;font-variant-numeric:proportional-nums}
+.pl-v span:last-child{color:var(--texto-2);font-size:1rem}.escuro .pl-v span:last-child{color:var(--claro-2)}
+.escuro .pl-v b{color:var(--ocre)}
+.pl-x{margin:10px 0 var(--e6)}
+.pl .bt{width:100%}
+.pl-u{margin-top:var(--e6);padding-bottom:12px;font-weight:600}
+.pl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--borda);font-size:15px;line-height:1.45}
+.pl.escuro li{border-color:var(--borda-escura)}
+.pl li svg{margin-top:2px;color:var(--ocre-texto)}.escuro li svg{color:var(--ocre)}
+.pl-todos{margin-top:var(--e6);color:var(--texto-2);max-width:56em}
+@media(min-width:900px){
+  .pl-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vao)}
+  .pl{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;padding:var(--e8)}
+}
+
+/* acordeões: planos e dúvidas usam a mesma peça */
+.ac-g{margin-top:var(--e8);border-top:1px solid var(--borda)}
+.ac{border-bottom:1px solid var(--borda)}
+.ac summary{display:flex;align-items:center;justify-content:space-between;gap:var(--e6);min-height:68px;padding:var(--e4) 0;font-size:1.125rem;font-weight:600;line-height:1.4;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.ac summary::-webkit-details-marker{display:none}
+.ac summary svg{color:var(--texto-2);transition:transform 220ms var(--curva)}
+.ac[open] summary svg{transform:rotate(45deg)}
+.ac-c{padding-bottom:var(--e6)}
+.ac-c>p{max-width:42em;color:var(--texto-2)}
+.ac-c a{font-weight:600;color:var(--texto);text-underline-offset:3px}
+@supports(interpolate-size:allow-keywords){
+  .ac{interpolate-size:allow-keywords}
+  .ac::details-content{height:0;overflow:clip;opacity:0;transition:height 240ms var(--curva),opacity 240ms,content-visibility 240ms allow-discrete}
+  .ac[open]::details-content{height:auto;opacity:1}
+}
+.comp{width:100%;min-width:600px;border-collapse:collapse;font-size:15px;line-height:1.4}
+.comp th,.comp td{padding:12px 12px 12px 0;border-top:1px solid var(--borda);text-align:left;font-weight:400}
+.comp thead th{border:0;font-weight:600}
+.comp td{width:19%;color:var(--texto-2)}
+.comp td svg{color:var(--ocre-texto)}
+.nao{display:block;width:12px;height:1px;background:var(--borda-campo)}
+.ac-l>div{display:grid;gap:2px var(--e6);padding:12px 0;border-top:1px solid var(--borda)}
+.ac-l dt{font-weight:600}.ac-l dt small{display:block;font-size:var(--t-aux);font-weight:400;color:var(--texto-2)}
+.ac-l dd{color:var(--texto-2)}
+.ac-l.val>div{grid-template-columns:minmax(0,1fr) auto;align-items:center}.ac-l.val dd{font-weight:600;color:var(--texto);white-space:nowrap}
+@media(min-width:768px){.ac-l:not(.val)>div{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}}

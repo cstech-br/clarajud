@@ -1,0 +1,16 @@
+/* Sem depoimentos ainda: a credibilidade vem dos limites que o sistema assume por escrito */
+.cred{row-gap:var(--e8)}
+.cred-tx .sub{margin-top:var(--e4)}
+.cred-l>div{padding-block:var(--e6);border-top:1px solid var(--borda-escura)}
+.cred-l>div:last-child{border-bottom:1px solid var(--borda-escura)}
+.cred-l dt{font:400 var(--t-menor)/1.12 var(--serifa);letter-spacing:-.012em}
+.cred-l dd{margin-top:var(--e2);color:var(--claro-2);max-width:36em}
+.cred-q p{color:var(--claro-2);max-width:42em}.cred-q b{color:var(--marfim);font-weight:600}
+.cred-q .lk{margin-top:var(--e2)}
+@media(min-width:1024px){
+  .cred-tx{grid-column:ini/span 4;grid-row:1;position:sticky;top:calc(var(--topo) + 48px);align-self:start}
+  .cred-l{grid-column:span 7/fim;grid-row:1}
+  .cred-l>div:first-child{padding-top:0;border-top:0}
+  .cred-q{grid-column:span 7/fim;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:var(--e8);align-items:end}
+  .cred-q .lk{margin:0}
+}

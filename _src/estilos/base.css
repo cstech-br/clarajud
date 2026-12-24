@@ -1,0 +1,98 @@
+/* BASE: tipografia, grid e as peças que várias seções usam (botão, etiqueta, abas, campo) */
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--topo) - 1px);-webkit-text-size-adjust:100%}
+html.pronto{scroll-behavior:smooth}
+body{margin:0;background:var(--marfim);color:var(--texto);font:400 var(--t-texto)/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--preto);outline-offset:3px;border-radius:2px}
+.escuro :focus-visible{outline-color:var(--ocre)}
+::selection{background:var(--dourado);color:var(--preto)}
+
+/* títulos */
+h1{font:400 var(--t-hero)/.98 var(--serifa);letter-spacing:-.022em}
+h2{font:400 var(--t-secao)/1.05 var(--serifa);letter-spacing:-.018em}
+h3{font:600 var(--t-card)/1.25 var(--sans);letter-spacing:-.01em}
+.ln{display:block}
+.menor{font:400 var(--t-menor)/1.12 var(--serifa);letter-spacing:-.012em}
+.sub{font-size:var(--t-sub);line-height:1.5;color:var(--texto-2);max-width:34em}
+.aux{font-size:var(--t-aux);line-height:1.5;color:var(--texto-2)}
+.num{font-variant-numeric:tabular-nums}
+.escuro{background:var(--preto);color:var(--marfim)}
+.escuro .sub,.escuro .aux{color:var(--claro-2)}
+.nq{white-space:nowrap}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* grid: 4 colunas no celular, 8 no tablet, 12 no desktop. "tela" vai de borda a borda */
+.grade{display:grid;column-gap:var(--vao);grid-template-columns:[tela] calc(var(--margem) - var(--vao)) [ini] repeat(4,minmax(0,1fr)) [fim] calc(var(--margem) - var(--vao)) [tela-fim]}
+.grade>*{grid-column:ini/fim}
+@media(min-width:768px){.grade{grid-template-columns:[tela] calc(var(--margem) - var(--vao)) [ini] repeat(8,minmax(0,1fr)) [fim] calc(var(--margem) - var(--vao)) [tela-fim]}}
+@media(min-width:1024px){.grade{grid-template-columns:[tela] minmax(calc(var(--margem) - var(--vao)),1fr) [ini] repeat(12,minmax(0,84.667px)) [fim] minmax(calc(var(--margem) - var(--vao)),1fr) [tela-fim]}}
+section{position:relative}
+.sec{padding-block:var(--secao)}
+.ancora{position:absolute;top:0}
+
+/* cabeçalho de seção: título à esquerda, apoio à direita, os dois na mesma linha de base */
+.cab{display:grid;grid-template-columns:subgrid;row-gap:var(--e4);margin-bottom:var(--e12)}
+.cab>*{grid-column:1/-1}
+@media(min-width:1024px){.cab{align-items:end;margin-bottom:var(--e16)}.cab>h2{grid-column:1/span 7}.cab>.sub{grid-column:8/-1;padding-bottom:6px}}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1px solid var(--preto);border-radius:var(--raio);background:var(--preto);color:var(--marfim);font:600 var(--t-aux)/1 var(--sans);text-decoration:none;white-space:nowrap;transition:background-color var(--botao),color var(--botao),border-color var(--botao),transform 120ms}
+.bt:active{transform:scale(.98)}
+.bt.sec-bt{background:transparent;color:var(--texto);border-color:#B9B3A4}
+.escuro .bt,.bt.ocre{background:var(--ocre);border-color:var(--ocre);color:var(--preto)}
+.escuro .bt.sec-bt{background:transparent;color:var(--marfim);border-color:#5C5A50}
+.bt:disabled{cursor:default}
+@media(hover:hover){
+  .bt:hover{background:var(--ocre);border-color:var(--ocre);color:var(--preto)}
+  .bt.sec-bt:hover{background:transparent;border-color:var(--preto);color:var(--texto)}
+  .escuro .bt:hover,.bt.ocre:hover{background:var(--dourado);border-color:var(--dourado)}
+  .escuro .bt.sec-bt:hover{background:transparent;border-color:var(--marfim);color:var(--marfim)}
+}
+.bt.p{min-height:40px;padding:0 16px;font-size:13px}
+
+/* link de apoio: o traço cresce no lugar de o botão competir */
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:var(--t-aux);text-decoration:none}
+.lk>span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px}
+.lk svg{transition:transform var(--rapido) var(--curva)}
+@media(hover:hover){.lk:hover svg{transform:translateX(4px)}}
+
+/* etiquetas de situação: contorno = em ordem, ocre leve = em andamento, preto = pede você */
+.sel{display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border:1px solid var(--borda);border-radius:4px;font:600 var(--t-label)/1.3 var(--sans);color:var(--texto-2);background:var(--branco);white-space:nowrap}
+.sel.o{background:var(--ocre-leve);border-color:var(--ocre-leve);color:#5B4309}
+.sel.f{background:var(--preto);border-color:var(--preto);color:var(--marfim)}
+
+/* abas e alternadores */
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--borda);border-radius:var(--raio-g);background:var(--marfim);width:max-content;max-width:100%}
+.seg>button{position:relative;min-height:44px;padding:0 18px;border-radius:5px;font:600 var(--t-aux)/1.2 var(--sans);color:var(--texto-2);text-align:center;transition:background-color var(--rapido),color var(--rapido)}
+.seg>button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--ocre);transform:scaleX(0);transition:transform var(--troca) var(--curva)}
+.seg>button[aria-selected=true],.seg>button[aria-pressed=true]{background:var(--branco);color:var(--texto);box-shadow:0 1px 3px rgba(23,23,19,.09)}
+.seg>button[aria-selected=true]::after,.seg>button[aria-pressed=true]::after{transform:none}
+@media(hover:hover){.seg>button:hover{color:var(--texto)}}
+.rola{position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.rola::-webkit-scrollbar{display:none}
+
+/* marca-texto: o grifo que a Clara passa no trecho importante */
+mark{background:linear-gradient(var(--dourado),var(--dourado)) 0 60%/100% 86% no-repeat;color:inherit;padding:0 2px;margin:0 -2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* entrada das seções: opacidade e 18px, uma vez só. Sem JavaScript, tudo aparece */
+.js .rv{opacity:0;transform:translate3d(0,18px,0)}
+.js .rv.visto{opacity:1;transform:none;transition:opacity var(--entrada) var(--curva) calc(var(--i,0)*80ms),transform var(--entrada) var(--curva) calc(var(--i,0)*80ms)}
+
+.pular{position:fixed;left:16px;top:-80px;z-index:60;background:var(--preto);color:var(--marfim);padding:14px 20px;border-radius:var(--raio);font-weight:600}
+.pular:not(:focus){clip-path:inset(50%)}
+.pular:focus{top:12px}
+
+@media(prefers-reduced-motion:reduce){
+  html.pronto{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}

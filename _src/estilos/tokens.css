@@ -1,0 +1,69 @@
+/* TOKENS: tudo o que se repete no site mora aqui.
+   Pontos de quebra: celular até 767px, tablet 768 a 1023px, desktop 1024px, desktop amplo 1440px. */
+
+@font-face{font-family:"Newsreader Titulo";src:url(assets/fontes/newsreader-titulo.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader Texto";src:url(assets/fontes/newsreader-texto.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader Texto";src:url(assets/fontes/newsreader-italico.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fontes/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Reservas com a mesma largura e altura das fontes certas: a página não pula quando elas chegam */
+@font-face{font-family:"Reserva Titulo";src:local("Georgia"),local("Times New Roman");size-adjust:101%;ascent-override:72.8%;descent-override:26.2%;line-gap-override:0%}
+@font-face{font-family:"Reserva Texto";src:local("Georgia"),local("Times New Roman");size-adjust:90.5%;ascent-override:81.2%;descent-override:29.3%;line-gap-override:0%}
+@font-face{font-family:"Reserva Sans";src:local("Arial"),local("Helvetica");size-adjust:102.6%;ascent-override:103.9%;descent-override:29.2%;line-gap-override:0%}
+
+:root{
+  color-scheme:light;
+
+  /* cores */
+  --preto:#171713;
+  --marfim:#F6F3EA;
+  --areia:#EDE9DF;
+  --branco:#FCFBF7;
+  --ocre:#D6A82F;
+  --dourado:#E8C86A;
+  --texto:#24231F;
+  --texto-2:#66625A;        /* #77736A dá 4,3:1 sobre o marfim; este tom dá 5,5:1 e cumpre a WCAG AA */
+  --borda:#DCD7CB;
+  --borda-campo:#8D8676;    /* contorno de campo precisa de 3:1 */
+  --ocre-texto:#8A6410;     /* ocre só para letra pequena sobre fundo claro */
+  --ocre-leve:#F4E8C6;
+  --claro-2:#B8B3A6;        /* texto secundário sobre preto */
+  --borda-escura:#3B3A33;
+
+  /* tipografia */
+  --serifa:"Newsreader Titulo","Reserva Titulo",Georgia,serif;
+  --serifa-texto:"Newsreader Texto","Reserva Texto",Georgia,serif;
+  --sans:Manrope,"Reserva Sans",Arial,sans-serif;
+  --t-hero:clamp(2.75rem,2.1rem + 2.667vw,4.5rem);        /* 44 a 72 */
+  --t-secao:clamp(2.125rem,1.728rem + 1.63vw,3.25rem);    /* 34 a 52 */
+  --t-menor:clamp(1.75rem,1.565rem + .76vw,2.25rem);      /* 28 a 36 */
+  --t-card:1.375rem;       /* 22 */
+  --t-sub:clamp(1.125rem,1.08rem + .19vw,1.25rem);        /* 18 a 20 */
+  --t-texto:1rem;          /* 16 */
+  --t-aux:.875rem;         /* 14 */
+  --t-label:.75rem;        /* 12 */
+
+  /* espaços, sempre múltiplos de 4 */
+  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e6:24px;--e8:32px;--e12:48px;--e16:64px;--e20:80px;--e24:96px;--e30:120px;
+
+  /* forma */
+  --raio:6px;              /* botões e campos */
+  --raio-g:8px;            /* cards, telas e painéis */
+  --sombra:0 8px 32px rgba(23,23,19,.05);
+
+  /* movimento */
+  --rapido:200ms;
+  --botao:220ms;
+  --medio:250ms;
+  --troca:320ms;
+  --entrada:650ms;
+  --curva:cubic-bezier(.22,1,.36,1);
+
+  /* grid */
+  --topo:68px;
+  --vao:16px;
+  --margem:24px;
+  --secao:64px;
+}
+@media(min-width:768px){:root{--topo:76px;--vao:20px;--margem:40px;--secao:80px}}
+@media(min-width:1024px){:root{--topo:80px;--vao:24px;--margem:64px;--secao:104px}}
+@media(min-width:1440px){:root{--secao:120px}}

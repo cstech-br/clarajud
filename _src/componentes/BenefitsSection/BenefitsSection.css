@@ -1,0 +1,28 @@
+/* Lista em linhas, sem cards: título, frase e um desenho pequeno que mostra a ideia */
+.benef .cab{margin-bottom:var(--e8)}
+.bf>li{display:grid;gap:var(--e2);padding-block:var(--e8);border-top:1px solid var(--borda)}
+.bf>li:last-child{border-bottom:1px solid var(--borda)}
+.bf>li>p:not(.bf-d){color:var(--texto-2);max-width:30em}
+.bf-d{margin-top:var(--e3);font-size:13.5px;line-height:1.4;color:var(--texto-2)}
+.bf-regua{position:relative;display:grid;grid-template-columns:1fr 2fr 3fr auto;align-items:end;height:44px}
+.bf-regua::before{content:"";position:absolute;left:0;right:0;top:9px;height:1.5px;background:var(--ocre)}
+.bf-regua i{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;background:var(--marfim);border:1.5px solid var(--ocre)}
+.bf-regua i:nth-of-type(1){left:0;background:var(--ocre)}.bf-regua i:nth-of-type(2){left:16%}.bf-regua i:nth-of-type(3){left:49%}.bf-regua i:nth-of-type(4){right:0}
+.bf-regua span{position:absolute;top:24px;white-space:nowrap}
+.bf-regua span:nth-of-type(1){left:0}.bf-regua span:nth-of-type(2){left:16%}.bf-regua span:nth-of-type(3){left:49%}.bf-regua span:nth-of-type(4){right:0}
+.bf-ver div{display:flex;justify-content:space-between;align-items:center;gap:12px;height:28px}
+.bf-ver dd{color:var(--texto);font-weight:600}
+.bf-ver i{display:block;width:78px;height:11px;border-radius:2px;background:var(--texto)}
+.bf-log li{display:flex;gap:14px;height:28px;align-items:center;white-space:nowrap}
+.bf-log b{color:var(--texto);font-weight:600}
+.bf-areas{display:flex;flex-wrap:wrap;gap:2px 14px;font:italic 400 1.1875rem/1.45 var(--serifa-texto);color:var(--texto)}
+@media(min-width:768px){
+  .bf>li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:var(--e8)}
+  .bf>li>h3{grid-row:1/span 2}.bf-d{grid-column:2;max-width:320px;width:100%}
+}
+@media(min-width:1024px){
+  .bf>li{grid-template-columns:subgrid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vao);align-items:center;padding-block:28px}
+  .bf>li>h3{grid-column:1/span 4;grid-row:1}
+  .bf>li>p:not(.bf-d){grid-column:5/span 4}
+  .bf-d{grid-column:10/-1;margin:0;max-width:none}
+}

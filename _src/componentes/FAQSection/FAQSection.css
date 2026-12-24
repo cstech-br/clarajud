@@ -1,0 +1,6 @@
+.faq{row-gap:var(--e8)}
+.faq .ac-g{margin-top:0}
+@media(min-width:1024px){
+  .faq h2{grid-column:ini/span 4;align-self:start;position:sticky;top:calc(var(--topo) + 48px)}
+  .faq .ac-g{grid-column:span 7/fim}
+}

@@ -1,0 +1,23 @@
+<dialog class="cad" id="dlg" aria-labelledby="ft">
+  <div class="cad-l escuro">
+    <svg width="118" height="42" aria-hidden="true"><use href="#logo"/></svg>
+    <p class="menor">Conte onde o escritório trava. A&nbsp;gente mostra o que a Clara assume primeiro.</p>
+  </div>
+  <div class="cad-f">
+    <div class="cad-t"><h2 id="ft">Solicitar demonstração</h2><button class="fecha" type="button" data-fecha aria-label="Fechar"><svg width="20" height="20" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
+    <form id="fc" novalidate>
+      <label for="cn">Seu nome<input id="cn" autocomplete="name" aria-describedby="ec"></label>
+      <label for="ce">E-mail<input id="ce" type="email" autocomplete="email" aria-describedby="ec"></label>
+      <label for="cw">WhatsApp com DDD<input id="cw" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(12) 99999-9999" aria-describedby="ec"></label>
+      <label for="cs">Nome do escritório<input id="cs" autocomplete="organization"></label>
+      <label for="ct">Quantas pessoas trabalham nele?<select id="ct"><option>Só eu</option><option>2 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></label>
+      <label for="cp">Plano de interesse<select id="cp"><option>Ainda não sei</option><option>Essencial</option><option>Gestão</option><option>Escala</option></select></label>
+      <label class="todo" for="cd">O que mais toma o seu tempo?<select id="cd"><option>Publicações e prazos</option><option>Contratos e procurações</option><option>Cobrança de honorários</option><option>Organizar tarefas da equipe</option><option>Saber se os honorários compensam</option><option>Um pouco de tudo</option></select></label>
+      <label class="hp" aria-hidden="true">Não preencha<input id="site" tabindex="-1" autocomplete="off"></label>
+      <p class="er todo" id="ec" role="alert"></p>
+      <button class="bt todo" id="cb">Enviar</button>
+      <details class="todo cad-p"><summary>Ao enviar, você aceita o nosso contato. Veja como usamos os seus dados</summary><p>A CS Tech, responsável pelo ClaraJud, usa os dados deste formulário só para falar com você sobre o sistema e preparar a proposta do seu escritório. Não vendemos nem passamos a lista a terceiros. Para corrigir ou apagar o seu cadastro, chame no WhatsApp (12) 99669-3368.</p></details>
+    </form>
+    <div class="rs" id="rs" hidden tabindex="-1"></div>
+  </div>
+</dialog>

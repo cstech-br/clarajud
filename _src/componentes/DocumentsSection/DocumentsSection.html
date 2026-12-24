@@ -1,0 +1,49 @@
+<section class="docs grade sec" id="documentos" data-luz="ponto">
+  <span class="ancora" id="assine"></span>
+  <div class="docs-tx rv">
+    <h2>O CPF do cliente, digitado uma vez só</h2>
+    <p class="sub">Contrato, procuração e mensagem saem do mesmo cadastro. Assine o exemplo e veja.</p>
+  </div>
+  <div class="docs-out rv" style="--i:2">
+    <ol class="out" id="out">
+      <li><b>Contrato arquivado</b><span>Na pasta do Marcos, com nome e data certos.</span></li>
+      <li><b>Procuração preenchida</b><span>Com os dados do cadastro. Ninguém redigitou o CPF.</span></li>
+      <li><b>Honorários lançados</b><span>5 parcelas de R$ 800, com lembrete em cada uma.</span></li>
+      <li><b>Tarefas criadas</b><span>Cada uma com dono e prazo.</span></li>
+      <li><b>E-mail de boas-vindas escrito</b><span>Está no rascunho. Só sai com o seu ok.</span></li>
+    </ol>
+    <p class="menor fim" id="fim" aria-live="polite"></p>
+  </div>
+
+  <div class="jan rv" style="--i:1">
+    <div class="jan-b"><span class="jan-p" aria-hidden="true"><i></i><i></i><i></i></span><span class="sel o" id="jan-s">Falta assinar</span></div>
+    <div class="jan-n"><div class="seg" role="tablist" aria-label="Documentos do Marcos" id="docs-abas"><button type="button" role="tab" id="dc-contrato" aria-controls="dp-contrato" aria-selected="true">Contrato</button><button type="button" role="tab" id="dc-procuracao" aria-controls="dp-procuracao" aria-selected="false" tabindex="-1">Procuração</button><button type="button" role="tab" id="dc-email" aria-controls="dp-email" aria-selected="false" tabindex="-1">E-mail</button></div></div>
+    <div class="folha" role="tabpanel" id="dp-contrato" aria-labelledby="dc-contrato">
+      <h3>Contrato de honorários advocatícios</h3>
+      <p>Contratante: <mark>Marcos Andrade</mark></p>
+      <p>Contratada: <mark>Beatriz Moura</mark></p>
+      <p>Pelos serviços prestados, o contratante pagará <mark>R$ 4.000</mark> em <mark>5 parcelas</mark> de <mark>R$ 800</mark>, com vencimento todo dia <mark>10</mark>.</p>
+      <div class="pad" id="pad">
+        <canvas id="cv" role="img" aria-label="Área de assinatura do contrato de exemplo"></canvas>
+        <svg class="pad-a" id="pad-a" viewBox="-4 -6 620 110" aria-hidden="true" hidden><use href="#assinatura"/></svg>
+        <p id="pad-t">Assine aqui, com o dedo ou o mouse</p>
+      </div>
+      <div class="pad-f"><span class="aux">Exemplo sem validade jurídica.</span><button class="lk" type="button" id="auto"><span>Assinar por mim</span></button></div>
+    </div>
+    <div class="folha" role="tabpanel" id="dp-procuracao" aria-labelledby="dc-procuracao" hidden>
+      <h3>Procuração</h3>
+      <p>Outorgante: <mark>Marcos Andrade</mark>, CPF <mark>•••.482.•••-••</mark>, residente em <mark>Lorena/SP</mark>.</p>
+      <p>Outorgada: <mark>Beatriz Moura</mark>, advogada.</p>
+      <p>Poderes: os da cláusula para o foro em geral, com os especiais do modelo do escritório.</p>
+      <p class="aux folha-n">O que está grifado veio do cadastro.</p>
+    </div>
+    <div class="folha ml" role="tabpanel" id="dp-email" aria-labelledby="dc-email" hidden>
+      <h3>Boas-vindas ao escritório</h3>
+      <p class="ml-p">Para: <mark>Marcos Andrade</mark></p>
+      <p id="ml-1">Olá, Marcos. Recebemos o contrato assinado, obrigada pela confiança. Para começar, envie o documento com foto e o comprovante de endereço.</p>
+      <p id="ml-2">Qualquer dúvida, é só responder. Um abraço, Beatriz.</p>
+      <div class="ml-b"><button class="bt p" type="button" data-ok="Aprovado e enviado">Aprovar e enviar</button><button class="bt sec-bt p" type="button" id="tom">Deixar mais formal</button></div>
+    </div>
+  </div>
+  <p class="aux docs-n">Parcelas e <span class="nq">e-mails</span> ao cliente fazem parte dos planos Gestão e Escala.</p>
+</section>

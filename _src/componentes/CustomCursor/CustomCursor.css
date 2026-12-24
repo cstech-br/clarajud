@@ -1,0 +1,10 @@
+/* A luz da Clara: um só elemento que acompanha o ponteiro. O cursor do sistema continua lá.
+   multiply deixa a letra legível por baixo, como um marca-texto */
+.luz{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform;opacity:0;transition:opacity 240ms}
+.luz.on{opacity:.8}
+.luz i{position:absolute;display:block;transition:transform 240ms var(--curva),opacity 240ms}
+.luz .pt{left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--dourado);mix-blend-mode:multiply}
+.luz .fio{left:0;top:-50px;width:3px;height:100px;background:var(--ocre);opacity:0;transform:scaleY(.1)}
+.luz.sobre .pt{transform:scale(1.15)}
+.luz.linha .pt{transform:scale(.1);opacity:0}
+.luz.linha .fio{opacity:1;transform:scaleY(var(--h,.5))}

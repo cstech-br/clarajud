@@ -1,0 +1,34 @@
+[
+  {
+    "p": "Como começo a usar?",
+    "r": "Com uma conversa sobre a rotina do seu escritório. Depois, os seus modelos, prazos e responsáveis entram no sistema e o acesso é liberado. Se preferir, a nossa equipe cadastra tudo e treina com você: é a implantação assistida, opcional e paga uma vez."
+  },
+  {
+    "p": "Preciso instalar alguma coisa?",
+    "r": "Não. O ClaraJud abre no navegador, no computador ou no celular."
+  },
+  {
+    "p": "Dá para usar os meus modelos?",
+    "r": "Sim. Contratos, procurações e mensagens seguem os modelos do seu escritório, com os seus termos."
+  },
+  {
+    "p": "Como ela encontra as minhas publicações?",
+    "r": "Pelo número da OAB. O plano Escala já inclui 2 OABs, e no Gestão dá para adicionar uma. O vencimento aparece como sugestão, e a confirmação do prazo é sempre da advogada ou do advogado."
+  },
+  {
+    "p": "A Clara calcula a CBS dos honorários?",
+    "r": "Sim, nos planos Gestão e Escala. Você informa o regime e as alíquotas do escritório, e ela mostra o imposto em cada honorário e o que sobra de verdade. A apuração oficial continua com o seu contador. Para ver quanto dá no seu contrato, <a href=\"#calculadora\">use a calculadora</a>."
+  },
+  {
+    "p": "Quais são as formas de pagamento?",
+    "r": "Pix recorrente, cartão e boleto. No Pix recorrente do plano mensal, você tem 5% de desconto."
+  },
+  {
+    "p": "Tem fidelidade?",
+    "r": "No plano mensal, não. E, se o escritório crescer, você muda de plano sem perder o histórico."
+  },
+  {
+    "p": "Já tenho tudo em planilha. E agora?",
+    "r": "Traga a planilha para a primeira conversa. A gente olha junto o que vale levar para o sistema."
+  }
+]

@@ -1,0 +1,41 @@
+/* A mesma linha da seção anterior, agora sem falha: um ponto para cada passo */
+.trilho{display:grid;gap:var(--e12)}
+.passo{position:relative;padding-left:var(--e12)}
+.passo::before{content:"";position:absolute;left:15px;top:44px;bottom:calc(var(--e12)*-1);width:2px;background:var(--ocre)}
+.passo:last-child::before{display:none}
+.passo-n{position:absolute;left:0;top:-6px;width:32px;text-align:center;font:400 2.75rem/1 var(--serifa)}
+.passo h3{margin-bottom:var(--e2)}
+.passo>p{color:var(--texto-2);max-width:26em}
+.peca{margin-top:var(--e6);padding:20px;border:1px solid var(--borda);border-radius:var(--raio-g);background:var(--branco);font-size:var(--t-aux);line-height:1.5}
+.peca-t{font-weight:700;margin-bottom:var(--e3)}
+.tr{display:block;height:7px;margin-bottom:9px;border-radius:2px;background:var(--areia)}
+.rubrica{width:72%;height:auto;margin-top:18px;fill:var(--texto)}
+.peca-r{border-top:1px solid var(--texto);padding-top:6px;font-size:13px;color:var(--texto-2)}
+.p-lista{padding-block:8px}
+.p-lista li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--borda);font-weight:500}
+.p-lista li:last-child{border:0}
+.p-lista svg{color:var(--ocre-texto)}
+.p-lista span{margin-left:auto;color:var(--texto-2);font-size:13px;font-weight:400;white-space:nowrap}
+.p-msg .bt{margin-top:var(--e4)}
+.passos-nota{margin-top:var(--e8)}
+@media(min-width:900px){
+  .trilho{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e8)}
+  .passo{display:flex;flex-direction:column;padding:0}
+  .passo::before{left:44px;right:calc(var(--e8)*-1 + 12px);top:27px;bottom:auto;width:auto;height:2px;transform-origin:0 50%}
+  .passo-n{position:static;width:auto;text-align:left;font-size:4rem;margin-bottom:var(--e4)}
+  .passo:nth-child(2)::before{left:52px}
+  .passo>p{min-height:4.95em}
+  .peca{flex:1}
+  .p-msg{display:flex;flex-direction:column;align-items:flex-start}.p-msg p:last-of-type{margin-bottom:var(--e4)}.p-msg .bt{margin-top:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .trilho .passo::before{transform:scaleX(0)}
+  .js .trilho.visto .passo::before{transform:none;transition:transform 700ms var(--curva) 300ms}
+  .js .trilho.visto .passo:nth-child(2)::before{transition-delay:900ms}
+  .js .rubrica{clip-path:inset(-10% 100% -10% 0)}
+  .js .trilho.visto .rubrica{clip-path:inset(-10% 0 -10% 0);transition:clip-path 1.1s cubic-bezier(.5,.1,.4,1) 500ms}
+  .js .p-lista li{opacity:0}
+  .js .trilho.visto .p-lista li{opacity:1;transition:opacity var(--troca) calc(1.1s + var(--n,0)*160ms)}
+  .p-lista li:nth-child(2){--n:1}.p-lista li:nth-child(3){--n:2}.p-lista li:nth-child(4){--n:3}
+  @media(max-width:899px){.js .trilho .passo::before{transform:none}}
+}

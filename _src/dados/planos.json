@@ -1,0 +1,81 @@
+{
+  "descontoPix": 5,
+  "lista": [
+    {
+      "nome": "Essencial",
+      "mensal": 149,
+      "anual": 129,
+      "para": "Para acabar com o lançamento manual.",
+      "limite": "Até 2 usuários",
+      "itens": [
+        "Painel do dia, tarefas e prazos",
+        "Clientes e processos de todas as áreas",
+        "Tarefas criadas quando o contrato é assinado",
+        "Checagens em 30, 90 e 180 dias úteis",
+        "Modelos básicos editáveis"
+      ]
+    },
+    {
+      "nome": "Gestão",
+      "destaque": true,
+      "mensal": 279,
+      "anual": 239,
+      "para": "Para cobrar em dia e saber se o contrato compensa.",
+      "limite": "Até 5 usuários",
+      "itens": [
+        "Tudo do Essencial",
+        "Financeiro com CBS, impostos e régua de cobrança",
+        "E-mails ao cliente com aprovação",
+        "Margem de cada contrato",
+        "Relatórios financeiros e básicos",
+        "Modelos completos e ações em massa"
+      ]
+    },
+    {
+      "nome": "Escala",
+      "mensal": 369,
+      "anual": 319,
+      "para": "Para centralizar publicações e a gestão inteira.",
+      "limite": "Até 8 usuários e 2 OABs",
+      "itens": [
+        "Tudo do Gestão",
+        "Publicações de 2 OABs",
+        "Busca por CNJ, CPF e CNPJ",
+        "Margem por área do Direito",
+        "Exportação de horas faturáveis",
+        "Relatórios completos",
+        "Pacote internacional"
+      ]
+    }
+  ],
+  "comparar": [
+    ["Usuários", "2", "5", "8"],
+    ["Painel do dia, tarefas e prazos", true, true, true],
+    ["Clientes e processos de todas as áreas", true, true, true],
+    ["Tarefas criadas quando o contrato é assinado", true, true, true],
+    ["Checagens em 30, 90 e 180 dias úteis", true, true, true],
+    ["Cronômetro na tarefa", true, true, true],
+    ["Modelos editáveis", "Básicos", "Completos", "Completos"],
+    ["Ações em massa", false, true, true],
+    ["E-mails ao cliente com aprovação", false, true, true],
+    ["Financeiro com CBS e régua de cobrança", false, true, true],
+    ["Margem dos honorários", false, "Por contrato", "Por contrato e área"],
+    ["Relatórios", false, "Financeiros e básicos", "Completos"],
+    ["Publicações pela OAB", false, "Adicional", "2 OABs"],
+    ["Busca por CNJ, CPF e CNPJ", false, false, true],
+    ["Exportação de horas faturáveis", false, false, true],
+    ["Pacote internacional", false, "Adicional", true]
+  ],
+  "adicionais": [
+    ["Usuário extra", "Acima do limite do plano", "R$ 35/mês"],
+    ["Publicações no Gestão", "Monitora 1 OAB", "R$ 99/mês"],
+    ["OAB extra", "Por OAB adicional monitorada", "R$ 49/mês"],
+    ["Pacote internacional no Gestão", "E-mails em inglês e espanhol, contratos em euro", "R$ 69/mês"],
+    ["Implantação assistida", "Opcional, paga uma vez. Cadastro e treinamento da equipe", "R$ 490"]
+  ],
+  "pagamento": [
+    ["Pix recorrente", "5% de desconto no plano mensal. Você autoriza uma vez e a cobrança se repete sozinha."],
+    ["Cartão", "Pelo preço da tabela."],
+    ["Boleto", "Pelo preço da tabela."]
+  ]
+}

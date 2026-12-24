@@ -1,0 +1,54 @@
+<section class="calc grade sec" id="calculadora">
+  <span class="ancora" id="honorarios"></span>
+  <div class="cab rv">
+    <h2>Esse contrato vale a pena?</h2>
+    <p class="sub">Com a CBS e o IBS de 2027 já na conta. Nos planos Gestão e Escala, a Clara calcula sozinha.</p>
+  </div>
+  <div class="cq rv">
+    <div class="ctl">
+      <div class="cq-c">
+        <h3 class="so-leitor">Calculadora de honorários com CBS</h3>
+        <div class="cq-b">
+          <label class="cq-n" for="vc">Valor do contrato</label>
+          <label class="cx v" for="vc">R$<input id="vc" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="16" value="9.800"></label>
+        </div>
+        <div class="cq-b">
+          <p class="cq-n" id="tl">CBS e IBS em 2027: <span class="num" id="ta">7,35%</span></p>
+          <div class="seg cq-s" role="group" aria-labelledby="tl"><button type="button" data-tx="1" aria-pressed="true">Já no preço</button><button type="button" data-tx="2" aria-pressed="false">Cobrar à parte</button><button type="button" data-tx="0" aria-pressed="false">No Simples</button></div>
+          <p class="aux" id="te" aria-live="polite">O contrato não fala do imposto. Ele sai do seu valor.</p>
+        </div>
+        <div class="li im">
+          <label for="n4"><span class="cq-n" id="ol">Outros impostos</span><small id="os">ISS, IR, CSLL e INSS</small></label>
+          <label class="cx" for="n4"><input id="n4" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="0">%</label>
+          <input type="range" id="h4" min="0" max="40" step="0.5" value="0" autocomplete="off" aria-label="Outros impostos, em porcentagem">
+        </div>
+        <div class="li tt" aria-hidden="true"><span>Quem trabalha</span><span>Custo da hora</span><span>Horas</span></div>
+        <div class="li"><span class="cq-n">Estagiário</span><label class="cx">R$<input id="r1" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="25" aria-label="Custo da hora do estagiário, em reais"></label><label class="cx"><input id="n1" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="10" aria-label="Horas do estagiário">h</label><input type="range" id="h1" min="0" max="60" value="10" autocomplete="off" aria-label="Horas do estagiário"></div>
+        <div class="li"><span class="cq-n">Operações</span><label class="cx">R$<input id="r2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="60" aria-label="Custo da hora de operações, em reais"></label><label class="cx"><input id="n2" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="6" aria-label="Horas de operações">h</label><input type="range" id="h2" min="0" max="60" value="6" autocomplete="off" aria-label="Horas de operações"></div>
+        <div class="li"><span class="cq-n">Advogada</span><label class="cx">R$<input id="r3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="150" aria-label="Custo da hora da advogada, em reais"></label><label class="cx"><input id="n3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="6" value="8" aria-label="Horas da advogada">h</label><input type="range" id="h3" min="0" max="60" value="8" autocomplete="off" aria-label="Horas da advogada"></div>
+        <div class="cq-p"><button class="bt sec-bt p" type="button" data-h="10,6,8">Caso tranquilo</button><button class="bt sec-bt p" type="button" data-h="20,20,40">Caso que não acaba</button><button class="bt sec-bt p" type="button" id="kz">Recomeçar</button></div>
+      </div>
+      <div class="mini off" id="mini" aria-hidden="true"><div><span>O que sobra<b id="kn">R$ 7.319,02</b></span><strong id="kq">74,7%</strong></div></div>
+    </div>
+    <div class="rt escuro">
+      <p class="rt-r">Margem do contrato</p>
+      <p class="pc num" id="mp">74,7%</p>
+      <p class="vd" id="mv" aria-live="polite">Vale. Pode comemorar com moderação.</p>
+      <div class="rb" id="mb" role="img" aria-label="Horas 18,5%, impostos 6,8%, o que sobra 74,7%"><i style="width:18.47%"></i><i style="width:6.85%"></i><i style="width:74.68%"></i></div>
+      <p class="rl" aria-hidden="true"><span>Horas</span><span>Impostos</span><span>O que sobra</span></p>
+      <dl>
+        <div><dt>O cliente paga</dt><dd id="kp">R$ 9.800,00</dd></div>
+        <div><dt>CBS e IBS<small id="kd">CBS R$ 664,59 e IBS R$ 6,39</small></dt><dd id="kc">− R$ 670,98</dd></div>
+        <div><dt id="kt">Outros impostos</dt><dd id="ko">R$ 0,00</dd></div>
+        <div><dt id="kl">Custo de 24 horas</dt><dd id="kh">− R$ 1.810,00</dd></div>
+        <div class="to"><dt>O que sobra</dt><dd id="ms">R$ 7.319,02</dd></div>
+        <div><dt>Hora efetiva<small>Valor do contrato dividido pelas horas</small></dt><dd id="mh">R$ 408,33</dd></div>
+      </dl>
+      <p class="aux" id="mn">Se o contrato permitisse somar os tributos, o cliente pagaria R$ 10.520,30 e a CBS não sairia do seu valor.</p>
+    </div>
+  </div>
+  <div class="cq-nota aux">
+    <p>Os números iniciais são um exemplo. Antes de decidir, confirme com o seu contador. Nada do que você digita é enviado ou guardado.</p>
+    <details><summary>Como a conta é feita</summary><p>A simulação usa as alíquotas da advocacia no regime regular (CBS <span data-al="c">7,28%</span> e IBS <span data-al="i">0,07%</span>), aplica os outros impostos sobre o valor do contrato, não desconta créditos e não tira o ISS da base.</p></details>
+  </div>
+</section>

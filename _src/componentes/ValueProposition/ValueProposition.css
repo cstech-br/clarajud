@@ -1,0 +1,32 @@
+/* A linha do tempo quebrada: o trecho pontilhado é a espera. Na seção seguinte ela volta inteira. */
+.proposta{padding-top:calc(var(--secao) + var(--e16))}
+@media(min-width:1024px){.proposta{padding-top:calc(var(--secao) + var(--e6))}}
+.proposta .cab{margin-bottom:var(--e12)}
+.espera{display:grid;font-size:var(--t-texto);line-height:1.4}
+.espera li{position:relative;padding:0 0 var(--e8) var(--e8)}
+.espera li::before{content:"";position:absolute;left:5px;top:6px;bottom:-6px;width:2px;background:var(--ocre)}
+.espera li::after{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--ocre)}
+.espera li span{display:block;font-weight:600}
+.espera li:nth-child(2){padding-block:var(--e8) var(--e12)}
+.espera li:nth-child(2)::before{background:repeating-linear-gradient(#77736A 0 2px,transparent 2px 10px);top:10px}
+.espera li:nth-child(2)::after{display:none}
+.espera li:nth-child(2) span{font:italic 400 var(--t-menor)/1.12 var(--serifa-texto);color:var(--claro-2)}
+.espera li:nth-child(3){padding-bottom:0}
+.espera li:nth-child(3)::before{display:none}
+.espera li:nth-child(3)::after{background:var(--preto);border:2px solid #77736A}
+@media(min-width:768px){
+  .espera{grid-template-columns:minmax(0,2.3fr) minmax(0,4.7fr) minmax(0,3.2fr)}
+  .espera li,.espera li:nth-child(2){padding:28px var(--e4) 0 0}
+  .espera li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:2px;transform-origin:0 50%}
+  .espera li::after{left:0;top:0}
+  .espera li:nth-child(2){padding-top:0;text-align:center}
+  .espera li:nth-child(2)::before{top:5px;background:repeating-linear-gradient(90deg,#77736A 0 2px,transparent 2px 10px)}
+  .espera li:nth-child(2) span{position:relative;top:-15px;display:inline-block;padding:0 20px;background:var(--preto)}
+  .espera li:nth-child(3)::before{display:block;background:repeating-linear-gradient(90deg,#77736A 0 34px,transparent 34px 42px)}
+  @media(prefers-reduced-motion:no-preference){
+    .js .espera li::before{transform:scaleX(0)}
+    .js .espera.visto li::before{transform:none;transition:transform 700ms var(--curva) 250ms}
+    .js .espera.visto li:nth-child(2)::before{transition-duration:1.4s;transition-timing-function:linear;transition-delay:.8s}
+    .js .espera.visto li:nth-child(3)::before{transition-delay:2.2s}
+  }
+}

@@ -1,0 +1,27 @@
+.cad{width:920px}
+.cad-l{display:none}
+.cad-f{padding:var(--e4) 20px var(--e6)}
+.cad-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--e4)}
+.cad-t h2{font-size:1.75rem;line-height:1.12;letter-spacing:-.012em}
+.cad-t .fecha{margin-right:-10px}
+.cad form{display:grid;gap:var(--e4)}
+.cad label{display:grid;gap:6px;align-content:end;font-weight:600;font-size:var(--t-aux);line-height:1.35}
+.cad input,.cad select{width:100%;height:48px;padding:0 13px;border:1px solid var(--borda-campo);border-radius:var(--raio);background:#fff;font-size:16px;font-weight:400;transition:border-color var(--rapido)}
+.cad input:hover,.cad select:hover{border-color:var(--preto)}
+.cad input::placeholder{color:#757064}
+.cad input[aria-invalid=true]{border-color:#A3271C;box-shadow:inset 0 0 0 1px #A3271C}
+.er{color:#A3271C;font-size:15px;font-weight:600;line-height:1.4}.er:empty{display:none}
+.hp{position:absolute;left:-9999px}
+.cad form .bt:disabled{opacity:.6;cursor:wait}
+.cad-p{font-size:13.5px;line-height:1.5;color:var(--texto-2)}.cad-p summary{cursor:pointer;padding:4px 0;min-height:28px}
+.rs{display:grid;gap:var(--e3);outline:0}
+.rs h3{font:400 1.875rem/1.12 var(--serifa);letter-spacing:-.012em}
+.rs p{color:var(--texto-2)}
+.rs blockquote{padding:14px 16px;border-radius:var(--raio);background:var(--ocre-leve);white-space:pre-line;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.rs .bt{margin-top:var(--e1)}
+@media(min-width:768px){
+  .cad[open]{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+  .cad-l{display:flex;flex-direction:column;justify-content:space-between;gap:var(--e12);padding:40px var(--e8)}
+  .cad-f{padding:28px 36px 36px}
+  .cad form{grid-template-columns:repeat(2,minmax(0,1fr))}.cad .todo{grid-column:1/-1}
+}
