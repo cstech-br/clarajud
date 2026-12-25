@@ -1,0 +1,68 @@
+# Guarda do site: confere cada envio.
+# Quando o GitHub Pages está em "GitHub Actions", só vai para o ar o que passou por aqui.
+name: Guarda do site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: guarda-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    name: Conferir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      modo: ${{ steps.quem.outputs.modo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Ver quem publica o site
+        id: quem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "modo=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo desconhecido)" >> "$GITHUB_OUTPUT"
+
+      - name: Conferir os arquivos
+        env:
+          MODO: ${{ steps.quem.outputs.modo }}
+        run: |
+          if [ "$MODO" = workflow ]; then
+            node .github/seguranca/verificar.mjs --saida _site
+          else
+            node .github/seguranca/verificar.mjs
+          fi
+
+      - name: Guardar o site pronto
+        if: steps.quem.outputs.modo == 'workflow' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  publicar:
+    name: Publicar
+    needs: conferir
+    if: needs.conferir.outputs.modo == 'workflow' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

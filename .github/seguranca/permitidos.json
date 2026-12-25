@@ -1,0 +1,19 @@
+{
+  "scripts": [
+    "www.googletagmanager.com"
+  ],
+  "estilos": [],
+  "fontes": [],
+  "imagens": [],
+  "conexoes": [
+    "*.google-analytics.com",
+    "*.analytics.google.com",
+    "*.googletagmanager.com",
+    "*.supabase.co"
+  ],
+  "quadros": [
+    "calendar.google.com"
+  ],
+  "downloads": {},
+  "revisado": {}
+}
