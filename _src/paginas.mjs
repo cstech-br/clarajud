@@ -75,13 +75,13 @@ const topo = `<header class="site-top">
 const rodape = `<footer class="site-bot escuro">
 <div class="in">
 <p>ClaraJud é um sistema da CS Tech, de Cruzeiro/SP.</p>
-<nav aria-label="Rodapé"><a href="/">Início</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Política de privacidade</a><a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Rodapé"><a href="/">Início</a><a href="/rescisao/">Calculadora de rescisão</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Política de privacidade</a><a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div>
 </footer>`;
 
 const GUARDA = `document.documentElement.classList.add('js');try{if(self!==top&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.classList.add('fora')}`;
 
-function construir({ slug, titulo, descricao, corpo, scripts = [], conectar = false }) {
+function construir({ slug, titulo, descricao, corpo, scripts = [], conectar = false, config = false }) {
   const todos = [GUARDA, ...scripts];
   const hashes = todos.map((s) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`).join(" ");
   const csp = [
@@ -108,7 +108,7 @@ function construir({ slug, titulo, descricao, corpo, scripts = [], conectar = fa
 <link rel="canonical" href="${endereco}">
 <link rel="preload" href="/assets/fontes/newsreader-titulo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/paginas.css">
+<link rel="stylesheet" href="/assets/paginas.css">${config ? '\n<script defer src="/assets/config.js"></script>' : ""}
 <link rel="icon" href="/icone.png">
 <link rel="apple-touch-icon" href="/icone.png">
 <meta property="og:type" content="website">
@@ -156,6 +156,64 @@ feitos.push(escrever("privacidade", construir({
   titulo: "Política de Privacidade — ClaraJud",
   descricao: "Como o ClaraJud, da CS Tech, trata dados pessoais na Calculadora de Rescisão Trabalhista e no site, conforme a LGPD.",
   corpo: docLegal("privacidade.md"),
+})));
+
+// ---- calculadora de rescisão trabalhista
+const calcJs = readFileSync(join(SRC, "rescisao", "calculo.js"), "utf8").replace(/\nif \(typeof module[\s\S]*$/, "\n");
+const appJs = readFileSync(join(SRC, "rescisao", "app.js"), "utf8");
+const opc = (sel, lista) => lista.map(([v, t]) => `<option value="${v}"${v === sel ? " selected" : ""}>${t}</option>`).join("");
+const corpoCalc = `<main class="calc">
+<div class="calc-topo">
+<span class="calc-selo">Gratuita e sem pegadinha</span>
+<h1>Calculadora de rescisão trabalhista</h1>
+<p class="sub">Descubra quanto você tem a receber ao sair do emprego. Leva menos de um minuto, com as tabelas de 2026.</p>
+</div>
+
+<div class="cartao">
+<form id="form-calc" novalidate>
+<div class="campos">
+<div class="campo"><label for="f-salario">Salário bruto mensal</label><div class="ctrl moeda"><span class="pre">R$</span><input id="f-salario" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+<div class="campo"><label for="f-motivo">Motivo da saída</label><div class="ctrl"><select id="f-motivo">${opc("sem_justa", [["sem_justa", "Demissão sem justa causa"], ["pedido", "Pedido de demissão"], ["acordo", "Acordo entre as partes (484-A)"], ["justa", "Demissão por justa causa"], ["termo", "Fim de contrato por prazo"]])}</select></div></div>
+<div class="campo"><label for="f-admissao">Data de admissão</label><div class="ctrl"><input id="f-admissao" type="date" max="2026-12-31"></div></div>
+<div class="campo"><label for="f-demissao">Último dia de trabalho</label><div class="ctrl"><input id="f-demissao" type="date" max="2027-12-31"></div></div>
+<div class="campo" id="campo-aviso"><label for="f-aviso">Aviso prévio</label><div class="ctrl"><select id="f-aviso">${opc("indenizado", [["indenizado", "Indenizado (saí sem trabalhar o aviso)"], ["trabalhado", "Trabalhado ou já cumprido"]])}</select></div></div>
+<div class="campo" id="campo-vencidas"><label for="f-vencidas">Férias vencidas <span class="dica">períodos de 12 meses não tirados</span></label><div class="ctrl"><input id="f-vencidas" type="number" min="0" max="5" step="1" value="0"></div></div>
+<div class="campo"><label for="f-dependentes">Dependentes <span class="dica">para o Imposto de Renda</span></label><div class="ctrl"><input id="f-dependentes" type="number" min="0" max="20" step="1" value="0"></div></div>
+<div class="campo"><label for="f-fgts">Saldo do FGTS <span class="dica">opcional, para a multa</span></label><div class="ctrl moeda"><span class="pre">R$</span><input id="f-fgts" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+</div>
+<p class="erro" id="calc-erro" role="alert"></p>
+<div class="enviar"><button class="bt full" id="bt-calcular" type="submit">Calcular minha rescisão</button></div>
+<p class="obs-form">Ferramenta informativa e gratuita. Não substitui o cálculo oficial nem um advogado.</p>
+</form>
+</div>
+
+<div class="cartao porta" id="porta" hidden>
+<h2>O seu cálculo está pronto</h2>
+<p class="sub">Informe e-mail e WhatsApp para ver o detalhamento completo, verba por verba. É gratuito.</p>
+<form id="form-lead" novalidate>
+<div class="campos">
+<div class="campo todo"><label for="l-nome">Nome <span class="dica">opcional</span></label><div class="ctrl"><input id="l-nome" autocomplete="given-name"></div></div>
+<div class="campo"><label for="l-email">E-mail</label><div class="ctrl"><input id="l-email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></div></div>
+<div class="campo"><label for="l-telefone">WhatsApp</label><div class="ctrl"><input id="l-telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(12) 99999-9999"></div></div>
+</div>
+<input class="mel" id="l-site" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Deixe em branco">
+<label class="consent"><input type="checkbox" id="l-consent"> <span>Li e aceito os <a href="/termos/" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>, e autorizo o contato da ClaraJud e da CS Tech.</span></label>
+<p class="erro" id="l-erro" role="alert"></p>
+<div class="enviar"><button class="bt full" id="bt-ver" type="submit">Ver o meu resultado</button></div>
+</form>
+</div>
+
+<div class="resultado" id="resultado" hidden></div>
+</main>`;
+
+feitos.push(escrever("rescisao", construir({
+  slug: "rescisao",
+  titulo: "Calculadora de Rescisão Trabalhista Gratuita — ClaraJud",
+  descricao: "Calcule grátis as verbas da sua rescisão: saldo de salário, aviso prévio, 13º, férias, multa do FGTS e descontos, com as tabelas de 2026.",
+  corpo: corpoCalc,
+  scripts: [calcJs + "\n" + appJs],
+  conectar: true,
+  config: true,
 })));
 
 export { construir, escrever, md2html };

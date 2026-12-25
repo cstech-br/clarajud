@@ -18,5 +18,17 @@ window.CLARAJUD = {
   WHATS: '5512996693368',
 
   /* Google Analytics 4. Só carrega depois que a pessoa aceita os cookies. */
-  ANALYTICS: 'G-ELK211RVD7'
+  ANALYTICS: 'G-ELK211RVD7',
+
+  /* CALCULADORA DE RESCISÃO — tabelas de 2026. Atualize em janeiro de cada ano.
+     INSS progressivo (vigente desde jan/2026) e IRRF com a redução da Lei 15.270/2025.
+     As faixas são [limite_superior, alíquota] e, no IRRF, [limite, alíquota, parcela_a_deduzir]. */
+  RESCISAO: {
+    inss: { teto: 8475.55, faixas: [[1621.00, 0.075], [2902.84, 0.09], [4354.27, 0.12], [8475.55, 0.14]] },
+    irrf: {
+      faixas: [[2259.20, 0, 0], [2826.65, 0.075, 169.44], [3751.05, 0.15, 381.44], [4664.68, 0.225, 662.77], [999999, 0.275, 896.00]],
+      dependente: 189.59,
+      reducao: { ate: 5000, max: 312.89, transicaoAte: 7350, base: 978.62, fator: 0.133145 }
+    }
+  }
 };
