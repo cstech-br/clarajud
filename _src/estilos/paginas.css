@@ -1,0 +1,43 @@
+/* PÁGINAS À PARTE (termos, privacidade, calculadora): usam os mesmos tokens e a base do site. */
+
+/* topo e rodapé simples */
+.site-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:var(--e4);
+  min-height:var(--topo);padding-inline:var(--margem);background:color-mix(in srgb,var(--marfim) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.site-top .logo{display:block;color:var(--preto);border-radius:4px}
+.lg-c{fill:var(--logo,#A97C14);stroke:var(--logo,#A97C14);stroke-width:1}
+.lg-j{fill:currentColor}
+
+.site-bot{padding:var(--e12) var(--margem);margin-top:var(--e20)}
+.site-bot .in{max-width:62rem;margin-inline:auto;display:flex;flex-wrap:wrap;gap:var(--e4) var(--e8);align-items:center;justify-content:space-between}
+.site-bot p{font-size:var(--t-aux);color:var(--claro-2)}
+.site-bot nav{display:flex;flex-wrap:wrap;gap:var(--e3) var(--e6)}
+.site-bot a{font-size:var(--t-aux);font-weight:600;color:var(--marfim);text-decoration:none;opacity:.85}
+.site-bot a:hover{opacity:1;color:var(--dourado)}
+
+/* documento legal */
+.doc{max-width:44rem;margin-inline:auto;padding:var(--e16) var(--margem) var(--e12)}
+.doc .volta{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-aux);font-weight:600;color:var(--texto-2);text-decoration:none;margin-bottom:var(--e8)}
+.doc .volta svg{transform:rotate(180deg)}
+.doc .volta:hover{color:var(--texto)}
+.doc h1{font-size:clamp(2.1rem,1.7rem + 1.6vw,2.9rem);line-height:1.05;margin-bottom:var(--e6)}
+.doc .meta{font-size:var(--t-aux);line-height:1.7;color:var(--texto-2);padding-bottom:var(--e8);border-bottom:1px solid var(--borda);margin-bottom:var(--e10)}
+.doc .meta strong{color:var(--texto);font-weight:600}
+.doc h2{font-size:1.55rem;line-height:1.2;margin-top:var(--e12);margin-bottom:var(--e4);scroll-margin-top:calc(var(--topo) + var(--e4))}
+.doc h3{font-size:1.05rem;margin-top:var(--e6);margin-bottom:var(--e2);color:var(--texto)}
+.doc p{margin-bottom:var(--e4);line-height:1.75}
+.doc p,.doc li{color:var(--texto);text-wrap:pretty}
+.doc a{color:var(--ocre-texto);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.doc strong{font-weight:600}
+.doc ul,.doc ol{margin:0 0 var(--e4);padding-left:1.4em;display:flex;flex-direction:column;gap:var(--e2)}
+.doc ul{list-style:none;padding-left:0}
+.doc ul>li{position:relative;padding-left:1.4em;line-height:1.7}
+.doc ul>li::before{content:"";position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:1px;background:var(--ocre);transform:rotate(45deg)}
+.doc ol{list-style:decimal;color:var(--texto-2)}
+.doc ol>li{padding-left:.3em;line-height:1.7}
+.doc ol>li::marker{color:var(--ocre-texto);font-weight:600;font-variant-numeric:tabular-nums}
+.doc hr{border:0;border-top:1px solid var(--borda);margin:var(--e8) 0}
+.doc blockquote{margin:var(--e6) 0;padding:var(--e4) var(--e6);background:var(--ocre-leve);border-left:3px solid var(--ocre);border-radius:var(--raio)}
+.doc blockquote p{margin:0;color:#5B4309}
+.doc code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--areia);color:var(--texto);padding:.12em .4em;border-radius:4px;overflow-wrap:anywhere}
+.doc .fim{margin-top:var(--e10);padding-top:var(--e6);border-top:1px solid var(--borda);font-size:var(--t-aux);color:var(--texto-2);font-style:italic}

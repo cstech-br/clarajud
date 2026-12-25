@@ -442,7 +442,6 @@ agf.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
 } else agb.href = zap('Olá! Quero agendar uma reunião de 15 minutos sobre o ClaraJud. Posso na terça ou na quinta, entre 11h e 14h. Qual horário está livre?');
 }
 {
-$('#priv-bt').onclick = () => $('#priv').showModal();
 $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-fecha]')) d.close(); }));
 }
 {
