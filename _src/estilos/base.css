@@ -4,6 +4,9 @@
 html{scroll-padding-top:calc(var(--topo) - 1px);-webkit-text-size-adjust:100%}
 html.pronto{scroll-behavior:smooth}
 body{margin:0;background:var(--marfim);color:var(--texto);font:400 var(--t-texto)/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* outro site tentou mostrar esta página dentro dele */
+.fora body>*{display:none!important}
+.fora body::before{content:"Por segurança, abra este site direto em clarajud.com.br";display:block;padding:32px;font:400 18px/1.5 var(--sans)}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3{font-weight:400;text-wrap:balance}

@@ -55,6 +55,12 @@ A conta da calculadora está em `fazerConta`, no arquivo `HonorariumCalculator.j
 
 `node _src/montar.mjs --previa` cria `previa/index.html`, um arquivo único. Nele o cadastro não grava. Não envie a pasta `previa` para o GitHub.
 
+## Segurança
+
+A página diz ao navegador quais scripts e endereços ela usa, na linha `Content-Security-Policy`, e ele recusa o resto. A lista fica em `protecao`, no `pagina.mjs`. Se o site passar a usar um serviço novo, o endereço dele entra ali. O `montar.mjs` calcula sozinho a parte que muda.
+
+O guarda em `.github/seguranca` confere cada envio.
+
 ## Fontes
 
 Newsreader (títulos) e Manrope (textos), as duas com licença SIL Open Font 1.1. Os arquivos em `assets/fontes` são versões reduzidas, só com as letras do português, para a página abrir rápido.

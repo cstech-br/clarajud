@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(SRC, "..");
@@ -53,7 +54,9 @@ const css = enxugarCss([ler("estilos/tokens.css"), ler("estilos/base.css"), ...C
 const js = "(()=>{\n'use strict';\n" + enxugarJs(ler("util.js")) + "\n" +
   COMPONENTES.map((n) => parte(n, "js")).filter(Boolean).map((s) => `{\n${enxugarJs(s)}\n}`).join("\n") + "\n})();\n";
 
-const html = juntar(enxugarHtml(pagina)).replace("/*@css*/", () => css);
+let html = juntar(enxugarHtml(pagina)).replace("/*@css*/", () => css);
+const digital = (c) => `'sha256-${createHash("sha256").update(c).digest("base64")}'`;
+html = html.replace("@script", () => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => digital(m[1])).join(" "));
 writeFileSync(join(RAIZ, "index.html"), html);
 writeFileSync(join(RAIZ, "assets/site.js"), js);
 console.log(`index.html ${(html.length / 1024).toFixed(1)} KB (CSS ${(css.length / 1024).toFixed(1)} KB), site.js ${(js.length / 1024).toFixed(1)} KB`);
@@ -68,6 +71,8 @@ window.fetch=(u,o)=>String(u).includes('/rest/v1/cadastros')?Promise.resolve(new
     .replace(/url\((assets\/fontes\/[\w-]+\.woff2)\)/g, (_, p) => `url(data:font/woff2;base64,${b64(p)})`)
     .replace(/<link rel="preload"[^>]*>\n?/g, "")
     .replace(/<link rel="(icon|apple-touch-icon)"[^>]*>\n?/g, "")
+    .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, "") // a prévia é um arquivo único e abre dentro de outra página
+    .replace(/try\{if\(self!==top[\s\S]*?'fora'\)\}/, "")
     .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
     .replace("</title>", '</title>\n<meta name="claude:search" content="Prévia do novo site do ClaraJud, sistema de gestão para escritórios de advocacia. A página mostra um dia do sistema em uma tela animada, telas para clicar, calculadora de honorários com CBS, contrato de exemplo para assinar, planos e dúvidas. Visual editorial em marfim, preto e ocre, com títulos em serifa. Também chamada de landing page ou site institucional.">')
     .replace("</style>", '#rs::after{content:"Prévia: este envio não foi gravado. No site, ele cai no banco de cadastros.";display:block;margin-top:8px;font-size:14px;color:var(--ocre-texto)}</style>')

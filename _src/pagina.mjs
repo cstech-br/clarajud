@@ -16,11 +16,21 @@ export default ({ planos, duvidas, tracos }) => {
       { "@type": "FAQPage", mainEntity: duvidas.map((d) => ({ "@type": "Question", name: d.p, acceptedAnswer: { "@type": "Answer", text: semMarcas(d.r) } })) },
     ],
   };
+  // O navegador só aceita o que está nesta lista. É o que impede um script estranho de rodar na página.
+  // O montar.mjs troca @script pela impressão digital do script que fica dentro da página.
+  const google = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+  const protecao = [
+    "default-src 'none'", "script-src 'self' @script https://www.googletagmanager.com", "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: ${google}`, "font-src 'self'", `connect-src 'self' https://*.supabase.co ${google}`,
+    "frame-src https://calendar.google.com", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'", "upgrade-insecure-requests",
+  ].join("; ");
   const icone = (id, d) => `<symbol id="i-${id}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${d}</symbol>`;
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${protecao}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${titulo}</title>
 <meta name="description" content="${resumo}">
@@ -42,7 +52,7 @@ export default ({ planos, duvidas, tracos }) => {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>/*@css*/</style>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(self!==top&&top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.classList.add('fora')}</script>
 <script defer src="assets/config.js"></script>
 <script defer src="assets/site.js"></script>
 </head>
